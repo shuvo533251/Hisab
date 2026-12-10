@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>টাকার হিসাব</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b45">
+<link rel="manifest" href="bank.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>টাকার হিসাব<small id="sync" style="display:block;font-size:12px;font-weight:400;color:var(--mut)"></small></h1><div style="width:150px"><input type="month" id="mon" aria-label="মাস"></div></header>
+
+<section class="sec on" id="s-home">
+ <div class="big"><small>মোট টাকা (মাস শেষে)</small><div id="bigv"></div></div>
+ <div class="box"><h2>এই মাসের মোট</h2><div id="tot"></div></div>
+ <div id="cards"></div>
+</section>
+
+<section class="sec" id="s-ent">
+ <div class="box"><h2>টাকা যোগ / বাদ</h2>
+  <div class="g2"><div><label>অ্যাকাউন্ট</label><select id="t-acc"></select></div><div><label>তারিখ</label><input type="date" id="t-date"></div></div>
+  <div class="g2"><div><label>টাকা</label><input id="t-amt" type="number" inputmode="decimal" step="any" placeholder="50000"></div><div><label>নোট (ঐচ্ছিক)</label><input id="t-note"></div></div>
+  <div class="ib"><button class="btn" id="t-in">+ যোগ হলো</button><button class="btn minus" id="t-out">− বাদ গেল</button></div>
+ </div>
+ <div class="box"><h2>এই মাসের এন্ট্রি</h2><label>অ্যাকাউন্ট দেখুন</label><select id="f-acc" style="margin-bottom:8px"></select><div id="t-list"></div></div>
+</section>
+
+<section class="sec" id="s-acc">
+ <div class="box"><h2>নতুন অ্যাকাউন্ট</h2>
+  <div class="g2"><div><label>নাম</label><input id="n-name"></div><div><label>শুরুতে কত টাকা ছিল</label><input id="n-open" type="number" inputmode="decimal" step="any" placeholder="0"></div></div>
+  <button class="btn" id="n-add">অ্যাকাউন্ট যোগ করুন</button></div>
+ <div class="box"><h2>আমার অ্যাকাউন্ট</h2><p class="note" style="margin:0 0 6px">টাকা লিখে "সেভ" চাপুন।</p><div id="a-list"></div></div>
+ <div class="box"><h2>পুরনো অ্যাপের হিসাব আনুন / ব্যাকআপ</h2>
+  <button class="btn" id="bk-make">ব্যাকআপ কপি করুন</button>
+  <textarea id="bk-txt" rows="4" placeholder="পুরনো অ্যাপের ব্যাকআপ এখানে পেস্ট করে নিচের বাটন চাপুন" style="margin-top:8px;font-size:12px"></textarea>
+  <button class="btn" id="bk-rest" style="margin-top:8px;background:var(--soft);color:var(--ink)">এই ব্যাকআপ থেকে হিসাব বসান</button><p class="note" id="bk-msg"></p></div>
+ <div class="box"><button class="btn" id="logout" style="background:var(--soft);color:var(--ink)">লগআউট</button><p class="note" id="who"></p></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-t="home">হিসাব</button>
+ <button role="tab" aria-selected="false" data-t="ent">যোগ/বাদ</button>
+ <button role="tab" aria-selected="false" data-t="acc">অ্যাকাউন্ট</button>
+</nav>
+<script type="module">
+import {connect} from './core.js';
+const $=id=>document.getElementById(id);
+const DEF=['ইসলামী ব্যাংক','পূবালী ব্যাংক','ব্রাক ব্যাংক','এবি ব্যাংক','বিকাশ','নগদ','ডিপিএস'];
+const f=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const p2=n=>String(n).padStart(2,'0');
+const dt=new Date(),today=dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+const row=(a,b,c)=>`<div class="row"><span>${a}</span><b${c?' class="'+c+'"':''}>${b}</b></div>`;
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2500)};
+const accName=id=>(D.ac.find(a=>a.id===id)||{name:'(মুছে গেছে)'}).name;
+const sg=t=>t.type==='in'?t.amt:-t.amt;
+
+const {D,save,logout}=connect({
+ kinds:['ac','tr','ln'],
+ seed:D=>{if(D.ac.length)return false;D.ac=DEF.map((n,i)=>({id:'a'+(i+1),name:n,open:0}));return true},
+ onData:(s,email)=>{$('sync').textContent=s==='sync'?'সিঙ্ক চালু: সব ডিভাইসে একই হিসাব':'লোড হচ্ছে…';$('who').textContent=email||'';render()},
+ onStatus:s=>{$('sync').textContent='সিঙ্কে সমস্যা ('+s+')'}
+});
+$('logout').onclick=logout;
+
+$('mon').value=today.slice(0,7);$('t-date').value=today;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.t));
+ window.scrollTo(0,0);
+});
+$('mon').onchange=render;$('f-acc').onchange=render;
+
+function addTr(type){
+ const amt=num('t-amt');
+ if(!(amt>0)){toast('টাকার পরিমাণ লিখুন');return}
+ if(!$('t-acc').value){toast('অ্যাকাউন্ট বেছে নিন');return}
+ D.tr.push({id:String(Date.now()),date:$('t-date').value||today,acc:$('t-acc').value,type,amt,note:$('t-note').value.trim()});
+ save();$('t-amt').value='';$('t-note').value='';toast(type==='in'?'যোগ হয়েছে':'বাদ হয়েছে');render();
+}
+$('t-in').onclick=()=>addTr('in');$('t-out').onclick=()=>addTr('out');
+$('n-add').onclick=()=>{const n=$('n-name').value.trim();if(!n){toast('নাম লিখুন');return}
+ D.ac.push({id:'x'+Date.now(),name:n,open:num('n-open')});save();$('n-name').value='';$('n-open').value='';toast('অ্যাকাউন্ট যোগ হয়েছে');render()};
+$('a-list').onclick=e=>{const id=e.target.dataset&&e.target.dataset.save;if(!id)return;const a=D.ac.find(x=>x.id===id);if(!a)return;
+ $('a-list').querySelectorAll('input').forEach(el=>{if(el.dataset.id!==id)return;if(el.dataset.f==='name'){const v=el.value.trim();if(v)a.name=v}else a.open=parseFloat(el.value)||0});
+ save();toast('সেভ হয়েছে');render()};
+window.del=(k,id,btn)=>{
+ if(btn.dataset.s!=='1'){btn.dataset.s='1';btn.textContent='নিশ্চিত?';setTimeout(()=>{btn.dataset.s='';btn.textContent='মুছুন'},3000);return}
+ if(k==='ac'&&D.tr.some(t=>t.acc===id)){toast('আগে এই অ্যাকাউন্টের এন্ট্রি মুছুন');return}
+ D[k]=D[k].filter(x=>String(x.id)!==String(id));save();render()};
+
+function fillSel(el,all){const v=el.value;el.innerHTML=(all?'<option value="">সব অ্যাকাউন্ট</option>':'')+D.ac.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v}
+function render(){
+ const m=$('mon').value,start=m+'-01';
+ fillSel($('t-acc'),false);fillSel($('f-acc'),true);
+ let T0=0,TI=0,TO=0,TC=0;
+ const rows=D.ac.map(a=>{
+  const mine=D.tr.filter(t=>t.acc===a.id);
+  const before=a.open+mine.filter(t=>t.date<start).reduce((s,t)=>s+sg(t),0);
+  const inn=mine.filter(t=>t.date.slice(0,7)===m&&t.type==='in').reduce((s,t)=>s+t.amt,0);
+  const out=mine.filter(t=>t.date.slice(0,7)===m&&t.type==='out').reduce((s,t)=>s+t.amt,0);
+  T0+=before;TI+=inn;TO+=out;TC+=before+inn-out;
+  return{a,before,inn,out,close:before+inn-out};
+ });
+ $('bigv').textContent=f(TC)+' ৳';
+ $('tot').innerHTML=row('মাসের শুরুতে ছিল',f(T0)+' ৳')+row('মোট যোগ হয়েছে','+ '+f(TI)+' ৳','pos')+row('মোট বাদ গেছে','− '+f(TO)+' ৳','neg')+row('মাস শেষে আছে',f(TC)+' ৳');
+ $('cards').innerHTML=rows.map(r=>`<div class="box"><div class="top"><b>${esc(r.a.name)}</b><b>${f(r.close)} ৳</b></div>${row('মাসের শুরুতে',f(r.before)+' ৳')}${row('যোগ','+ '+f(r.inn)+' ৳','pos')}${row('বাদ','− '+f(r.out)+' ৳','neg')}</div>`).join('')||'<div class="empty">লোড হচ্ছে…</div>';
+ const fa=$('f-acc').value;
+ const L=D.tr.filter(t=>t.date.slice(0,7)===m&&(!fa||t.acc===fa)).sort((x,y)=>y.date.localeCompare(x.date)||String(y.id).localeCompare(String(x.id)));
+ $('t-list').innerHTML=L.length?[...new Set(L.map(t=>t.date))].map(d=>{const g=L.filter(t=>t.date===d);const i=g.filter(t=>t.type==='in').reduce((s,t)=>s+t.amt,0),o=g.filter(t=>t.type==='out').reduce((s,t)=>s+t.amt,0);
+  return`<div class="tag" style="margin-top:8px">${esc(d)} · যোগ ${f(i)} · বাদ ${f(o)}</div>`+g.map(t=>`<div class="item"><div class="top"><span>${esc(accName(t.acc))}</span><span class="${t.type==='in'?'pos':'neg'}">${t.type==='in'?'+':'−'} ${f(t.amt)} ৳</span></div>${t.note?`<div class="sub">${esc(t.note)}</div>`:''}<div style="margin-top:6px"><button class="del" onclick="del('tr','${esc(t.id)}',this)">মুছুন</button></div></div>`).join('')}).join(''):'<div class="empty">এই মাসে কোনো এন্ট্রি নেই</div>';
+ if(!($('a-list').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))
+ $('a-list').innerHTML=D.ac.map(a=>`<div class="item"><div class="g2" style="margin-bottom:6px"><div><label>নাম</label><input data-id="${esc(a.id)}" data-f="name" value="${esc(a.name)}"></div><div><label>শুরুর টাকা</label><input data-id="${esc(a.id)}" data-f="open" type="number" inputmode="decimal" step="any" value="${a.open}"></div></div><button class="btn" style="width:auto;padding:6px 16px;margin-right:8px" data-save="${esc(a.id)}">সেভ</button><button class="del" onclick="del('ac','${esc(a.id)}',this)">মুছুন</button></div>`).join('');
+}
+
+$('bk-make').onclick=async()=>{const t=JSON.stringify({ac:D.ac,tr:D.tr,ln:D.ln});$('bk-txt').value=t;$('bk-txt').select();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('bk-msg').textContent=ok?'কপি হয়েছে।':'লেখাটা চেপে ধরে Copy দিন।'};
+let armed=false;
+$('bk-rest').onclick=()=>{let o;try{o=JSON.parse($('bk-txt').value);if(!o||!Array.isArray(o.ac)||!Array.isArray(o.tr))throw 0}catch(e){$('bk-msg').textContent='ব্যাকআপ ঠিক নেই। পুরো লেখাটা পেস্ট করুন।';return}
+ if(!armed){armed=true;$('bk-msg').textContent='এখনকার সব হিসাব মুছে এটা বসবে। নিশ্চিত হলে আবার চাপুন।';setTimeout(()=>{armed=false},6000);return}
+ armed=false;D.ac=o.ac;D.tr=o.tr.map(t=>({...t,id:String(t.id)}));D.ln=(o.ln||[]).map(t=>({...t,id:String(t.id)}));save();render();$('bk-msg').textContent='হিসাব বসে গেছে।'};
+render();
+</script>
+</body>
+</html>
