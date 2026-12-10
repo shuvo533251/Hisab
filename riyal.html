@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>রিয়াল হিসাব</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b45">
+<link rel="manifest" href="riyal.json">
+<link rel="icon" href="riyal-192.png">
+<link rel="apple-touch-icon" href="riyal-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>রিয়াল হিসাব<small id="sync" style="display:block;font-size:12px;font-weight:400;color:var(--mut)"></small></h1><div style="width:185px"><input type="month" id="mon" aria-label="মাস"></div></header>
+
+<section class="sec on" id="s-home">
+ <div class="big"><small>এই মাসে মোট হাতে (২.৫% প্রণোদনা + বেতন − খরচ)</small><div id="bigv"></div></div>
+ <div class="box"><h2>গ্রাহকদের হিসাব</h2><div id="h-cu"></div></div>
+ <div class="box"><h2>দেশে নিজের অ্যাকাউন্টে পাঠানোর হিসাব</h2><div id="h-rm"></div></div>
+ <div class="box"><h2>বেতন ও খরচ</h2><div id="h-sx"></div></div>
+ <div class="box"><h2>ব্যাকআপ</h2>
+  <button class="btn" id="bk-make">ব্যাকআপ কপি করুন</button>
+  <textarea id="bk-txt" rows="4" placeholder="ব্যাকআপ এখানে আসবে। ফিরিয়ে আনতে হলে এখানে পেস্ট করুন।" style="margin-top:8px;font-size:12px"></textarea>
+  <button class="btn" id="bk-rest" style="margin-top:8px;background:var(--soft);color:var(--ink)">এই ব্যাকআপ থেকে হিসাব বসান</button><p class="note" id="bk-msg"></p></div>
+ <div class="box"><button class="btn" id="logout" style="background:var(--soft);color:var(--ink)">লগআউট</button><p class="note" id="who"></p></div>
+</section>
+
+<section class="sec" id="s-cu">
+ <div class="box"><h2>গ্রাহকের লেনদেন</h2>
+  <div class="g2"><div><label>তারিখ</label><input type="date" id="c-date"></div><div><label>গ্রাহকের নাম</label><input id="c-name" list="c-names"><datalist id="c-names"></datalist></div></div>
+  <div class="g2"><div><label>গ্রাহক রিয়াল দিল</label><input id="c-riyal" type="number" inputmode="decimal" step="any" placeholder="500"></div><div><label>রেট (৳)</label><input id="c-rate" type="number" inputmode="decimal" step="any" placeholder="32.70"></div></div>
+  <div class="row" style="margin-bottom:8px"><span>রেট অনুযায়ী টাকা পাঠাবো</span><b id="c-taka">0 ৳</b></div>
+  <button class="btn" id="c-save">সেভ করুন</button></div>
+ <div class="box"><h2>এই মাসের গ্রাহক</h2><div id="c-list"></div></div>
+</section>
+
+<section class="sec" id="s-rm">
+ <div class="box"><h2>দেশে নিজের অ্যাকাউন্টে পাঠানো</h2>
+  <div class="g2"><div><label>তারিখ</label><input type="date" id="r-date"></div><div><label>নোট (ঐচ্ছিক)</label><input id="r-note"></div></div>
+  <div class="g2"><div><label>কত রিয়াল পাঠালাম</label><input id="r-riyal" type="number" inputmode="decimal" step="any" placeholder="5000"></div><div><label>কত রেটে (৳)</label><input id="r-rate" type="number" inputmode="decimal" step="any" placeholder="32.70"></div></div>
+  <div class="g2"><div><label>প্রণোদনা %</label><input id="r-pct" type="number" inputmode="decimal" step="any" value="2.5"></div><div></div></div>
+  <div class="box" style="background:var(--bg);margin-bottom:10px"><div id="r-prev"></div></div>
+  <button class="btn" id="r-save">সেভ করুন</button></div>
+ <div class="box"><h2>এই মাসের পাঠানো</h2><div id="r-list"></div></div>
+</section>
+
+<section class="sec" id="s-sl">
+ <div class="box"><h2>বেতন</h2>
+  <div class="g2"><div><label>তারিখ</label><input type="date" id="s-date"></div><div><label>বিবরণ</label><input id="s-desc" placeholder="মাসের বেতন"></div></div>
+  <div class="g2"><div><label>পরিমাণ</label><input id="s-amt" type="number" inputmode="decimal" step="any" placeholder="1850"></div><div><label>মুদ্রা</label><select id="s-cur"><option value="SAR">রিয়াল</option><option value="BDT">টাকা</option></select></div></div>
+  <button class="btn" id="s-save">সেভ করুন</button></div>
+ <div class="box"><h2>এই মাসের বেতন</h2><div id="s-list"></div></div>
+ <div class="box"><label>বেতন/খরচের রিয়ালকে টাকায় ধরার রেট</label><input class="rate-in" type="number" inputmode="decimal" step="any"></div>
+</section>
+
+<section class="sec" id="s-ex">
+ <div class="box"><h2>নিজের খরচ</h2>
+  <div class="g2"><div><label>তারিখ</label><input type="date" id="e-date"></div><div><label>বিবরণ</label><input id="e-desc" placeholder="খাবার, ভাড়া..."></div></div>
+  <div class="g2"><div><label>পরিমাণ</label><input id="e-amt" type="number" inputmode="decimal" step="any"></div><div><label>মুদ্রা</label><select id="e-cur"><option value="SAR">রিয়াল</option><option value="BDT">টাকা</option></select></div></div>
+  <button class="btn" id="e-save">সেভ করুন</button></div>
+ <div class="box"><h2>এই মাসের খরচ</h2><div id="e-list"></div></div>
+ <div class="box"><label>বেতন/খরচের রিয়ালকে টাকায় ধরার রেট</label><input class="rate-in" type="number" inputmode="decimal" step="any"></div>
+</section>
+
+<section class="sec" id="s-du">
+ <div class="big"><small>সবার কাছে মোট বাকি পাবো (আলাদা হিসাব, লাভ বা মোটের সাথে যোগ হয় না)</small><div id="d-tot"></div></div>
+ <div class="box"><h2>বাকির হিসাব লিখুন (রিয়াল)</h2>
+  <div class="g2"><div><label>নাম</label><input id="d-name" list="d-names"><datalist id="d-names"></datalist></div><div><label>তারিখ</label><input type="date" id="d-date"></div></div>
+  <div class="g2"><div><label>রিয়াল</label><input id="d-amt" type="number" inputmode="decimal" step="any" placeholder="100"></div><div><label>নোট (ঐচ্ছিক)</label><input id="d-note"></div></div>
+  <div class="ib"><button class="btn" id="d-give">বাকি হলো</button><button class="btn" id="d-back" style="background:var(--soft);color:var(--ink)">বাকি পেলাম</button></div></div>
+ <div id="d-list"></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-t="home">হিসাব</button>
+ <button role="tab" aria-selected="false" data-t="cu">গ্রাহক</button>
+ <button role="tab" aria-selected="false" data-t="rm">দেশে</button>
+ <button role="tab" aria-selected="false" data-t="sl">বেতন</button>
+ <button role="tab" aria-selected="false" data-t="ex">খরচ</button>
+ <button role="tab" aria-selected="false" data-t="du">বাকি</button>
+</nav>
+<script type="module">
+import {connect} from './core.js';
+const $=id=>document.getElementById(id);
+const f=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const r2=n=>Math.round(n*100)/100;
+const p2=n=>String(n).padStart(2,'0');
+const dt=new Date(),today=dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+const row=(a,b,c)=>`<div class="row"><span>${a}</span><b${c?' class="'+c+'"':''}>${b}</b></div>`;
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2500)};
+const delBtn=(k,id)=>`<div style="margin-top:6px"><button class="del" onclick="del('${k}','${esc(id)}',this)">মুছুন</button></div>`;
+
+const {D,save,logout}=connect({
+ kinds:['cu','rm','sl','ex','du','cf'],
+ seed:null,
+ onData:(s,email)=>{$('sync').textContent=s==='sync'?'সিঙ্ক চালু: সব ডিভাইসে একই হিসাব':'লোড হচ্ছে…';$('who').textContent=email||'';render()},
+ onStatus:s=>{$('sync').textContent='সিঙ্কে সমস্যা ('+s+')'}
+});
+$('logout').onclick=logout;
+
+const getRate=()=>((D.cf.find(x=>x.id==='cfg')||{}).rate)||33.1;
+document.querySelectorAll('.rate-in').forEach(el=>el.onchange=()=>{
+ const v=parseFloat(el.value);if(!(v>0))return;
+ const c=D.cf.find(x=>x.id==='cfg');if(c)c.rate=v;else D.cf.push({id:'cfg',rate:v});
+ save();toast('রেট সেভ হয়েছে');render()});
+
+$('mon').value=today.slice(0,7);
+['c-date','r-date','s-date','e-date','d-date'].forEach(i=>$(i).value=today);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.t));
+ window.scrollTo(0,0);
+});
+$('mon').onchange=render;
+
+window.del=(k,id,btn)=>{
+ if(btn.dataset.s!=='1'){btn.dataset.s='1';btn.textContent='নিশ্চিত?';setTimeout(()=>{btn.dataset.s='';btn.textContent='মুছুন'},3000);return}
+ D[k]=D[k].filter(x=>String(x.id)!==String(id));save();render()};
+
+// --- গ্রাহক ---
+const cPrev=()=>{$('c-taka').textContent=f(num('c-riyal')*num('c-rate'))+' ৳'};
+$('c-riyal').oninput=cPrev;$('c-rate').oninput=cPrev;
+$('c-save').onclick=()=>{
+ const name=$('c-name').value.trim(),riyal=num('c-riyal'),rate=num('c-rate');
+ if(!name){toast('গ্রাহকের নাম লিখুন');return}
+ if(!(riyal>0)){toast('রিয়াল লিখুন');return}
+ if(!(rate>0)){toast('রেট লিখুন');return}
+ D.cu.push({id:String(Date.now()),date:$('c-date').value||today,name,riyal,rate,taka:r2(riyal*rate)});
+ save();$('c-name').value='';$('c-riyal').value='';$('c-rate').value='';cPrev();toast('সেভ হয়েছে');render()};
+
+// --- দেশে পাঠানো ---
+const rCalc=()=>{const riyal=num('r-riyal'),rate=num('r-rate'),pct=parseFloat($('r-pct').value)||0;const taka=r2(riyal*rate),bonus=r2(taka*pct/100);return{riyal,rate,pct,taka,bonus,total:r2(taka+bonus)}};
+const rPrev=()=>{const c=rCalc();$('r-prev').innerHTML=row('রেট অনুযায়ী টাকা',f(c.taka)+' ৳')+row(c.pct+'% প্রণোদনা',f(c.bonus)+' ৳','pos')+row('মোট টাকা পাব',f(c.total)+' ৳')};
+['r-riyal','r-rate','r-pct'].forEach(i=>$(i).oninput=rPrev);rPrev();
+$('r-save').onclick=()=>{
+ const c=rCalc();
+ if(!(c.riyal>0)){toast('রিয়াল লিখুন');return}
+ if(!(c.rate>0)){toast('রেট লিখুন');return}
+ D.rm.push({id:String(Date.now()),date:$('r-date').value||today,note:$('r-note').value.trim(),...c});
+ save();$('r-riyal').value='';$('r-rate').value='';$('r-note').value='';rPrev();toast('সেভ হয়েছে');render()};
+
+// --- বেতন / খরচ ---
+function addSX(k,p){
+ const amt=num(p+'-amt');
+ if(!(amt>0)){toast('পরিমাণ লিখুন');return}
+ D[k].push({id:String(Date.now()),date:$(p+'-date').value||today,desc:$(p+'-desc').value.trim(),amt,cur:$(p+'-cur').value});
+ save();$(p+'-amt').value='';$(p+'-desc').value='';toast('সেভ হয়েছে');render()}
+$('s-save').onclick=()=>addSX('sl','s');$('e-save').onclick=()=>addSX('ex','e');
+const cur=x=>x.cur==='BDT'?'৳':'রিয়াল';
+const toTaka=(x,rate)=>x.cur==='BDT'?x.amt:x.amt*rate;
+function sxTotals(L,rate){let sar=0,bdt=0;L.forEach(x=>{if(x.cur==='BDT')bdt+=x.amt;else sar+=x.amt});return{sar,bdt,taka:bdt+sar*rate}}
+function sxList(L,k,rate){
+ if(!L.length)return '<div class="empty">এই মাসে কিছু নেই</div>';
+ const t=sxTotals(L,rate);
+ return row('মোট রিয়াল',f(t.sar)+' রিয়াল')+row('মোট টাকা',f(t.bdt)+' ৳')+row('সব মিলিয়ে টাকায় (রেট '+f(rate)+')',f(t.taka)+' ৳')+
+  L.slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).map(x=>`<div class="item"><div class="top"><span>${esc(x.desc||'—')}</span><span>${f(x.amt)} ${cur(x)}</span></div><div class="sub">${esc(x.date)}</div>${delBtn(k,x.id)}</div>`).join('')}
+
+// --- বাকি ---
+function addDu(type){
+ const name=$('d-name').value.trim(),amt=num('d-amt');
+ if(!name){toast('নাম লিখুন');return}
+ if(!(amt>0)){toast('রিয়াল লিখুন');return}
+ D.du.push({id:String(Date.now()),date:$('d-date').value||today,name,type,amt,note:$('d-note').value.trim()});
+ save();$('d-amt').value='';$('d-note').value='';$('d-name').value='';toast(type==='give'?'বাকি লেখা হয়েছে':'বাকি পাওয়া লেখা হয়েছে');render()}
+$('d-give').onclick=()=>addDu('give');$('d-back').onclick=()=>addDu('back');
+
+function render(){
+ const m=$('mon').value,inM=x=>(x.date||'').slice(0,7)===m,rate=getRate();
+ document.querySelectorAll('.rate-in').forEach(el=>{if(document.activeElement!==el)el.value=rate});
+ const CU=D.cu.filter(inM),RM=D.rm.filter(inM),SL=D.sl.filter(inM),EX=D.ex.filter(inM);
+
+ // গ্রাহক
+ const cuR=CU.reduce((s,x)=>s+x.riyal,0),cuT=CU.reduce((s,x)=>s+x.taka,0);
+ const rmR=RM.reduce((s,x)=>s+x.riyal,0),rmT=RM.reduce((s,x)=>s+x.taka,0),rmB=RM.reduce((s,x)=>s+x.bonus,0),rmTot=RM.reduce((s,x)=>s+x.total,0);
+ const names=[...new Set(CU.map(x=>x.name))];
+ $('h-cu').innerHTML=row('গ্রাহক সংখ্যা (এই মাসে)',names.length)+row('গ্রাহকের কাছ থেকে নিলাম',f(cuR)+' রিয়াল')+row('গ্রাহকদের পাঠালাম',f(cuT)+' ৳')+row('গড় রেট',cuR?f(cuT/cuR):'—');
+ $('h-rm').innerHTML=row('দেশে পাঠালাম',f(rmR)+' রিয়াল')+row('রেট অনুযায়ী টাকা',f(rmT)+' ৳')+row('২.৫% প্রণোদনা (মোট)',f(rmB)+' ৳','pos')+row('মোট টাকা পেলাম',f(rmTot)+' ৳')+row('গড় রেট',rmR?f(rmT/rmR):'—')+row('হাতে থাকা রিয়াল (নেওয়া − পাঠানো)',f(cuR-rmR)+' রিয়াল');
+ const sT=sxTotals(SL,rate),eT=sxTotals(EX,rate);
+ $('h-sx').innerHTML=row('বেতন (টাকায়)',f(sT.taka)+' ৳','pos')+row('খরচ (টাকায়)','− '+f(eT.taka)+' ৳','neg')+row('খরচ (রিয়ালে লেখা)',f(eT.sar)+' রিয়াল')+row('রেট ধরা হয়েছে',f(rate));
+ $('bigv').textContent=f(rmB+sT.taka-eT.taka)+' ৳';
+
+ // গ্রাহক ট্যাব
+ const allNames=[...new Set(D.cu.map(x=>x.name))].sort();
+ $('c-names').innerHTML=allNames.map(n=>`<option value="${esc(n)}">`).join('');
+ const by={};CU.forEach(x=>(by[x.name]=by[x.name]||[]).push(x));
+ $('c-list').innerHTML=CU.length?Object.keys(by).sort().map(n=>{const g=by[n].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));const r=g.reduce((s,x)=>s+x.riyal,0),t=g.reduce((s,x)=>s+x.taka,0);
+  return`<div class="item"><div class="top"><b>${esc(n)}</b><b>${f(r)} রিয়াল · ${f(t)} ৳</b></div><div class="sub">${g.length} বার</div>`+g.map(x=>`<div style="padding:6px 0 0 8px;border-left:2px solid var(--line);margin-top:6px"><div class="top" style="font-weight:500"><span class="sub">${esc(x.date)}</span><span>${f(x.riyal)} রিয়াল × ${f(x.rate)} = ${f(x.taka)} ৳</span></div>${delBtn('cu',x.id)}</div>`).join('')+`</div>`}).join(''):'<div class="empty">এই মাসে কোনো গ্রাহক নেই</div>';
+
+ // দেশে
+ $('r-list').innerHTML=RM.length?RM.slice().sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).map(x=>`<div class="item"><div class="top"><span>${f(x.riyal)} রিয়াল × ${f(x.rate)}</span><span>${f(x.taka)} ৳</span></div><div class="sub">${esc(x.date)}${x.note?' · '+esc(x.note):''}</div>${row(x.pct+'% প্রণোদনা',f(x.bonus)+' ৳','pos')}${row('মোট পাব',f(x.total)+' ৳')}${delBtn('rm',x.id)}</div>`).join(''):'<div class="empty">এই মাসে কিছু পাঠানো হয়নি</div>';
+
+ $('s-list').innerHTML=sxList(SL,'sl',rate);
+ $('e-list').innerHTML=sxList(EX,'ex',rate);
+
+ // বাকি
+ const dby={};D.du.forEach(x=>(dby[x.name]=dby[x.name]||[]).push(x));
+ let dTot=0;
+ const cards=Object.keys(dby).map(n=>{const g=dby[n].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));const bal=g.reduce((s,x)=>s+(x.type==='give'?x.amt:-x.amt),0);dTot+=bal;return{n,g,bal}}).sort((a,b)=>b.bal-a.bal);
+ $('d-tot').textContent=f(dTot)+' রিয়াল';
+ $('d-names').innerHTML=cards.map(c=>`<option value="${esc(c.n)}">`).join('');
+ $('d-list').innerHTML=cards.length?cards.map(c=>`<div class="box"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.n)}</b><b class="${c.bal>0?'neg':'pos'}">${f(c.bal)} রিয়াল বাকি</b></div>`+c.g.map(x=>`<div class="item"><div class="top"><span class="sub">${esc(x.date)}${x.note?' · '+esc(x.note):''}</span><span class="${x.type==='give'?'':'pos'}">${x.type==='give'?'বাকি হলো':'বাকি পেলাম'} ${f(x.amt)} রিয়াল</span></div>${delBtn('du',x.id)}</div>`).join('')+`</div>`).join(''):'<div class="empty">এখনো কিছু লেখা নেই</div>';
+}
+
+// --- ব্যাকআপ ---
+const KS=['cu','rm','sl','ex','du','cf'];
+$('bk-make').onclick=async()=>{const o={};KS.forEach(k=>o[k]=D[k]);const t=JSON.stringify(o);$('bk-txt').value=t;$('bk-txt').select();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('bk-msg').textContent=ok?'কপি হয়েছে। WhatsApp বা নোটে পেস্ট করে রেখে দিন।':'লেখাটা চেপে ধরে Copy দিন।'};
+let armed=false;
+$('bk-rest').onclick=()=>{let o;try{o=JSON.parse($('bk-txt').value);if(!o||typeof o!=='object'||!KS.some(k=>Array.isArray(o[k])))throw 0}catch(e){$('bk-msg').textContent='ব্যাকআপ ঠিক নেই। পুরো লেখাটা পেস্ট করুন।';return}
+ if(!armed){armed=true;$('bk-msg').textContent='এখনকার সব হিসাব মুছে এটা বসবে। নিশ্চিত হলে আবার চাপুন।';setTimeout(()=>{armed=false},6000);return}
+ armed=false;KS.forEach(k=>{D[k]=(Array.isArray(o[k])?o[k]:[]).map(t=>({...t,id:String(t.id)}))});save();render();$('bk-msg').textContent='হিসাব বসে গেছে।'};
+render();
+</script>
+</body>
+</html>

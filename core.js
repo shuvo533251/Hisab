@@ -36,7 +36,7 @@ export function connect({kinds,seed,onData,onStatus}){
   col=collection(db,'users',u.uid,'data');
   unsub=onSnapshot(col,{includeMetadataChanges:true},snap=>{
    const nd={};kinds.forEach(k=>nd[k]=[]);const rm=new Map();
-   snap.docs.forEach(d=>{const x=d.data();rm.set(d.id,sj(x));if(nd[x.k])nd[x.k].push(x.v)});
+   snap.docs.forEach(d=>{const x=d.data();if(nd[x.k]){rm.set(d.id,sj(x));nd[x.k].push(x.v)}});
    remote=rm;kinds.forEach(k=>D[k]=nd[k]);
    if(!snap.metadata.fromCache&&!seeded){seeded=true;if(seed&&seed(D))save()}
    onData(snap.metadata.fromCache?'cache':'sync',u.email);
