@@ -40,12 +40,22 @@
   <button class="btn" id="bk-rest" style="margin-top:8px;background:var(--soft);color:var(--ink)">এই ব্যাকআপ থেকে হিসাব বসান</button><p class="note" id="bk-msg"></p></div>
  <div class="box"><button class="btn" id="logout" style="background:var(--soft);color:var(--ink)">লগআউট</button><p class="note" id="who"></p></div>
 </section>
+
+<section class="sec" id="s-ln">
+ <div class="big"><small>বন্ধুদের কাছে মোট পাবো (আলাদা হিসাব, ব্যাংকের সাথে যোগ হয় না)</small><div id="ln-tot"></div></div>
+ <div class="box"><h2>ধারের হিসাব লিখুন</h2>
+  <div class="g2"><div><label>নাম</label><input id="ln-name" list="ln-names"><datalist id="ln-names"></datalist></div><div><label>তারিখ</label><input type="date" id="ln-date"></div></div>
+  <div class="g2"><div><label>টাকা</label><input id="ln-amt" type="number" inputmode="decimal" step="any" placeholder="5000"></div><div><label>নোট (ঐচ্ছিক)</label><input id="ln-note"></div></div>
+  <div class="ib"><button class="btn" id="ln-give">ধার দিলাম</button><button class="btn" id="ln-back" style="background:var(--soft);color:var(--ink)">ফেরত পেলাম</button></div></div>
+ <div id="ln-list"></div>
+</section>
 </main>
 <div id="toast" role="status"></div>
 <nav role="tablist">
  <button role="tab" aria-selected="true" data-t="home">হিসাব</button>
  <button role="tab" aria-selected="false" data-t="ent">যোগ/বাদ</button>
  <button role="tab" aria-selected="false" data-t="acc">অ্যাকাউন্ট</button>
+ <button role="tab" aria-selected="false" data-t="ln">ধার</button>
 </nav>
 <script type="module">
 import {connect} from './core.js';
@@ -98,7 +108,7 @@ window.del=(k,id,btn)=>{
 function fillSel(el,all){const v=el.value;el.innerHTML=(all?'<option value="">সব অ্যাকাউন্ট</option>':'')+D.ac.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');if([...el.options].some(o=>o.value===v))el.value=v}
 function render(){
  const m=$('mon').value,start=m+'-01';
- fillSel($('t-acc'),false);fillSel($('f-acc'),true);
+ fillSel($('t-acc'),false);fillSel($('f-acc'),true);renderLn();
  let T0=0,TI=0,TO=0,TC=0;
  const rows=D.ac.map(a=>{
   const mine=D.tr.filter(t=>t.acc===a.id);
@@ -124,6 +134,24 @@ let armed=false;
 $('bk-rest').onclick=()=>{let o;try{o=JSON.parse($('bk-txt').value);if(!o||!Array.isArray(o.ac)||!Array.isArray(o.tr))throw 0}catch(e){$('bk-msg').textContent='ব্যাকআপ ঠিক নেই। পুরো লেখাটা পেস্ট করুন।';return}
  if(!armed){armed=true;$('bk-msg').textContent='এখনকার সব হিসাব মুছে এটা বসবে। নিশ্চিত হলে আবার চাপুন।';setTimeout(()=>{armed=false},6000);return}
  armed=false;D.ac=o.ac;D.tr=o.tr.map(t=>({...t,id:String(t.id)}));D.ln=(o.ln||[]).map(t=>({...t,id:String(t.id)}));save();render();$('bk-msg').textContent='হিসাব বসে গেছে।'};
+$('ln-date').value=today;
+function renderLn(){
+ const L=D.ln||[],by={};
+ L.forEach(x=>{(by[x.name]=by[x.name]||[]).push(x)});
+ let tot=0;
+ const cards=Object.keys(by).map(n=>{const g=by[n].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));const bal=g.reduce((s,x)=>s+(x.type==='give'?x.amt:-x.amt),0);tot+=bal;return{n,g,bal}}).sort((a,b)=>b.bal-a.bal);
+ $('ln-tot').textContent=f(tot)+' ৳';
+ $('ln-names').innerHTML=cards.map(c=>`<option value="${esc(c.n)}">`).join('');
+ $('ln-list').innerHTML=cards.length?cards.map(c=>`<div class="box"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(c.n)}</b><b class="${c.bal>0?'neg':'pos'}">${f(c.bal)} ৳ বাকি</b></div>`+c.g.map(x=>`<div class="item"><div class="top"><span class="sub">${esc(x.date)}${x.note?' · '+esc(x.note):''}</span><span class="${x.type==='give'?'':'pos'}">${x.type==='give'?'দিলাম':'ফেরত'} ${f(x.amt)} ৳</span></div><div style="margin-top:6px"><button class="del" onclick="del('ln','${esc(x.id)}',this)">মুছুন</button></div></div>`).join('')+`</div>`).join(''):'<div class="empty">এখনো কিছু লেখা নেই</div>';
+}
+function addLn(type){
+ const name=$('ln-name').value.trim(),amt=num('ln-amt');
+ if(!name){toast('নাম লিখুন');return}
+ if(!(amt>0)){toast('টাকার পরিমাণ লিখুন');return}
+ D.ln.push({id:String(Date.now()),date:$('ln-date').value||today,name,type,amt,note:$('ln-note').value.trim()});
+ save();$('ln-amt').value='';$('ln-note').value='';$('ln-name').value='';toast(type==='give'?'ধার লেখা হয়েছে':'ফেরত লেখা হয়েছে');render();
+}
+$('ln-give').onclick=()=>addLn('give');$('ln-back').onclick=()=>addLn('back');
 render();
 </script>
 </body>
