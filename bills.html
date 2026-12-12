@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>বিল হিসাব</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b45">
+<link rel="manifest" href="bills.json">
+<link rel="icon" href="bills-192.png">
+<link rel="apple-touch-icon" href="bills-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>বিল হিসাব<small id="sync" style="display:block;font-size:12px;font-weight:400;color:var(--mut)"></small></h1><div style="width:185px"><input type="month" id="mon" aria-label="মাস"></div></header>
+<div id="secs"></div>
+<section class="sec" id="s-more">
+ <div class="box"><h2>ব্যাকআপ</h2>
+  <button class="btn" id="bk-make">ব্যাকআপ কপি করুন</button>
+  <textarea id="bk-txt" rows="4" placeholder="ব্যাকআপ এখানে আসবে। ফিরিয়ে আনতে হলে এখানে পেস্ট করুন।" style="margin-top:8px;font-size:12px"></textarea>
+  <button class="btn" id="bk-rest" style="margin-top:8px;background:var(--soft);color:var(--ink)">এই ব্যাকআপ থেকে হিসাব বসান</button><p class="note" id="bk-msg"></p></div>
+ <div class="box"><button class="btn" id="logout" style="background:var(--soft);color:var(--ink)">লগআউট</button><p class="note" id="who"></p></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-t="w">ওয়াইফাই</button>
+ <button role="tab" aria-selected="false" data-t="g">গ্যাস</button>
+ <button role="tab" aria-selected="false" data-t="more">ব্যাকআপ</button>
+</nav>
+<script type="module">
+import {connect} from './core.js';
+const $=id=>document.getElementById(id);
+const f=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const p2=n=>String(n).padStart(2,'0');
+const dt=new Date(),today=dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=id=>parseFloat($(id).value)||0;
+const row=(a,b,c)=>`<div class="row"><span>${a}</span><b${c?' class="'+c+'"':''}>${b}</b></div>`;
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2500)};
+const delBtn=(k,id)=>`<button class="del" onclick="del('${k}','${esc(id)}',this)">মুছুন</button>`;
+const TITLE={w:'ওয়াইফাই',g:'গ্যাস'};
+
+$('secs').innerHTML=['w','g'].map((p,i)=>`
+<section class="sec${i?'':' on'}" id="s-${p}">
+ <div class="big"><small>${TITLE[p]}: এই মাসে মোট উঠেছে</small><div id="${p}-big"></div></div>
+ <div class="box"><h2>${TITLE[p]} — মাসের হিসাব</h2><div id="${p}-sum"></div></div>
+ <div class="box"><h2>এই মাসের মোট বিল</h2>
+  <div class="g2"><div><label>বিল (রিয়াল)</label><input id="${p}-bill" type="number" inputmode="decimal" step="any" placeholder="580"></div><div style="align-self:end"><button class="btn" id="${p}-bsave">সেভ</button></div></div></div>
+ <div class="box"><h2>কে কত দিল</h2>
+  <div class="g2"><div><label>নাম</label><input id="${p}-name" list="${p}-names" placeholder="Shadat"><datalist id="${p}-names"></datalist></div><div><label>তারিখ</label><input type="date" id="${p}-date"></div></div>
+  <div class="g2"><div><label>রিয়াল</label><input id="${p}-amt" type="number" inputmode="decimal" step="any" placeholder="20"></div><div></div></div>
+  <div class="ib"><button class="btn" id="${p}-pay">দিল</button><button class="btn" id="${p}-due" style="background:var(--soft);color:var(--ink)">বাকি রাখল</button></div></div>
+ <div class="box"><h2>সবার নাম ধরে একসাথে লিখুন</h2><p class="note" style="margin:0 0 6px">যে নামগুলো আগে লিখেছেন তারা আসবে। যাদের টাকা দিয়েছে তাদের ঘরে লিখে নিচের বাটন চাপুন।</p><div id="${p}-quick"></div><button class="btn" id="${p}-qsave" style="margin-top:8px">লেখাগুলো "দিল" হিসেবে সেভ করুন</button></div>
+ <div class="box"><h2>এই মাসের তালিকা</h2><div id="${p}-list"></div></div>
+ <div class="box"><h2>আমি জমা দিলাম</h2>
+  <div class="g2"><div><label>তারিখ</label><input type="date" id="${p}-odate"></div><div><label>রিয়াল</label><input id="${p}-oamt" type="number" inputmode="decimal" step="any" placeholder="300"></div></div>
+  <button class="btn" id="${p}-osave">সেভ করুন</button><div id="${p}-olist" style="margin-top:8px"></div></div>
+ <div class="box"><h2>সব মাসের বাকি (কার কাছে কত পাবো)</h2><div id="${p}-alld"></div></div>
+</section>`).join('');
+
+const {D,save,logout}=connect({
+ kinds:['wb','wp','wo'],
+ seed:null,
+ onData:(s,email)=>{$('sync').textContent=s==='sync'?'সিঙ্ক চালু: সব ডিভাইসে একই হিসাব':'লোড হচ্ছে…';$('who').textContent=email||'';render()},
+ onStatus:s=>{$('sync').textContent='সিঙ্কে সমস্যা ('+s+')'}
+});
+$('logout').onclick=logout;
+$('mon').value=today.slice(0,7);
+['w','g'].forEach(p=>{$(p+'-date').value=today;$(p+'-odate').value=today});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==='s-'+b.dataset.t));
+ window.scrollTo(0,0)});
+$('mon').onchange=()=>{['w','g'].forEach(p=>$(p+'-bill').dataset.m='');render()};
+window.del=(k,id,btn)=>{
+ if(btn.dataset.s!=='1'){btn.dataset.s='1';btn.textContent='নিশ্চিত?';setTimeout(()=>{btn.dataset.s='';btn.textContent='মুছুন'},3000);return}
+ D[k]=D[k].filter(x=>String(x.id)!==String(id));save();render()};
+
+const mine=(p,k)=>D[k].filter(x=>x.t===p);
+function add(p,kind){
+ const name=$(p+'-name').value.trim(),amt=num(p+'-amt');
+ if(!name){toast('নাম লিখুন');return}
+ if(!(amt>0)){toast('রিয়াল লিখুন');return}
+ D.wp.push({id:String(Date.now()),t:p,date:$(p+'-date').value||today,name,kind,amt});
+ save();$(p+'-name').value='';$(p+'-amt').value='';toast(kind==='pay'?'সেভ হয়েছে':'বাকি লেখা হয়েছে');render()}
+['w','g'].forEach(p=>{
+ $(p+'-pay').onclick=()=>add(p,'pay');$(p+'-due').onclick=()=>add(p,'due');
+ $(p+'-bsave').onclick=()=>{const v=num(p+'-bill'),m=$('mon').value,id=p+'_'+m;
+  if(!(v>=0)||$(p+'-bill').value===''){toast('বিল লিখুন');return}
+  const b=D.wb.find(x=>x.id===id);if(b)b.bill=v;else D.wb.push({id,t:p,month:m,bill:v});save();toast('বিল সেভ হয়েছে');render()};
+ $(p+'-osave').onclick=()=>{const a=num(p+'-oamt');if(!(a>0)){toast('রিয়াল লিখুন');return}
+  D.wo.push({id:String(Date.now()),t:p,date:$(p+'-odate').value||today,amt:a});save();$(p+'-oamt').value='';toast('সেভ হয়েছে');render()};
+ $(p+'-qsave').onclick=()=>{let n=0;const d=$(p+'-date').value||today;
+  $(p+'-quick').querySelectorAll('input').forEach((el,i)=>{const a=parseFloat(el.value);if(a>0){D.wp.push({id:String(Date.now()+i),t:p,date:d,name:el.dataset.n,kind:'pay',amt:a});n++}});
+  if(!n){toast('কারো ঘরে টাকা লেখেননি');return}save();toast(n+' জনের সেভ হয়েছে');render()};
+});
+
+function render(){
+ const m=$('mon').value;
+ ['w','g'].forEach(p=>{
+  const all=mine(p,'wp'),E=all.filter(x=>x.date.slice(0,7)===m);
+  const by={};E.forEach(x=>{const o=by[x.name]=by[x.name]||{pay:0,due:0,L:[]};o[x.kind]+=x.amt;o.L.push(x)});
+  const names=Object.keys(by).sort((a,b)=>a.localeCompare(b));
+  const coll=E.filter(x=>x.kind==='pay').reduce((s,x)=>s+x.amt,0);
+  const owed=names.reduce((s,n)=>s+Math.max(0,by[n].due-by[n].pay),0);
+  const nPaid=names.filter(n=>by[n].pay>0).length;
+  const bill=(D.wb.find(x=>x.id===p+'_'+m)||{}).bill;
+  const O=mine(p,'wo').filter(x=>x.date.slice(0,7)===m),dep=O.reduce((s,x)=>s+x.amt,0);
+  $(p+'-big').textContent=f(coll)+' রিয়াল';
+  if(document.activeElement!==$(p+'-bill'))$(p+'-bill').value=bill===undefined?'':bill;
+  const hasB=bill!==undefined,b=hasB?bill:0;
+  $(p+'-sum').innerHTML=row('মাসের বিল',hasB?f(b)+' রিয়াল':'এখনো লেখা হয়নি')+row('মোট উঠেছে ('+nPaid+' জন)',f(coll)+' রিয়াল','pos')+
+   (hasB?row(coll>=b?'বিলের চেয়ে বেশি উঠেছে':'বিলের জন্য আরও লাগবে',f(Math.abs(coll-b))+' রিয়াল',coll>=b?'pos':'neg'):'')+
+   row('লোকের কাছে বাকি আছে',f(owed)+' রিয়াল',owed>0?'neg':'')+row('আমি জমা দিলাম',f(dep)+' রিয়াল')+
+   (hasB?row('জমা দিতে বাকি',f(Math.max(0,b-dep))+' রিয়াল'):'')+row('আমার হাতে আছে (উঠেছে − জমা)',f(coll-dep)+' রিয়াল');
+  const known=[...new Set(all.map(x=>x.name))].sort((a,c)=>a.localeCompare(c));
+  $(p+'-names').innerHTML=known.map(n=>`<option value="${esc(n)}">`).join('');
+  const q=$(p+'-quick');
+  if(!q.contains(document.activeElement)||document.activeElement.tagName!=='INPUT'){
+   const pend=known.filter(n=>!(by[n]&&by[n].pay>0));
+   q.innerHTML=pend.length?pend.map(n=>`<div class="g2" style="margin-bottom:6px;align-items:center"><span>${esc(n)}</span><input data-n="${esc(n)}" type="number" inputmode="decimal" step="any" placeholder="রিয়াল"></div>`).join(''):'<div class="empty">সবার নাম এই মাসে লেখা হয়ে গেছে, অথবা এখনো কোনো নাম নেই</div>'}
+  $(p+'-list').innerHTML=names.length?names.map(n=>{const o=by[n],left=Math.max(0,o.due-o.pay);
+   return`<div class="item"><div class="top"><b>${esc(n)}</b><b>${o.pay>0?f(o.pay)+' রিয়াল':'—'}</b></div>${left>0?`<div class="neg" style="font-size:14px">বাকি ${f(left)} রিয়াল</div>`:''}`+
+   o.L.sort((a,c)=>c.date.localeCompare(a.date)||String(c.id).localeCompare(String(a.id))).map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px"><span class="sub">${esc(x.date)} · ${x.kind==='pay'?'দিল':'বাকি'} ${f(x.amt)}</span>${delBtn('wp',x.id)}</div>`).join('')+`</div>`}).join(''):'<div class="empty">এই মাসে কিছু লেখা নেই</div>';
+  $(p+'-olist').innerHTML=O.sort((a,c)=>c.date.localeCompare(a.date)).map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0"><span class="sub">${esc(x.date)} · জমা ${f(x.amt)} রিয়াল</span>${delBtn('wo',x.id)}</div>`).join('');
+  const key={};all.forEach(x=>{const k=x.name+'|'+x.date.slice(0,7);const o=key[k]=key[k]||{n:x.name,m:x.date.slice(0,7),pay:0,due:0};o[x.kind]+=x.amt});
+  const dn={};Object.values(key).forEach(o=>{const l=Math.max(0,o.due-o.pay);if(l>0){(dn[o.n]=dn[o.n]||{t:0,ms:[]});dn[o.n].t+=l;dn[o.n].ms.push(o.m+': '+f(l))}});
+  const dk=Object.keys(dn).sort((a,c)=>dn[c].t-dn[a].t);
+  $(p+'-alld').innerHTML=dk.length?dk.map(n=>`<div class="item"><div class="top"><b>${esc(n)}</b><b class="neg">${f(dn[n].t)} রিয়াল</b></div><div class="sub">${esc(dn[n].ms.join(' · '))}</div></div>`).join(''):'<div class="empty">কারো কাছে বাকি নেই</div>';
+ });
+}
+
+const KS=['wb','wp','wo'];
+$('bk-make').onclick=async()=>{const o={};KS.forEach(k=>o[k]=D[k]);const t=JSON.stringify(o);$('bk-txt').value=t;$('bk-txt').select();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('bk-msg').textContent=ok?'কপি হয়েছে। WhatsApp বা নোটে পেস্ট করে রেখে দিন।':'লেখাটা চেপে ধরে Copy দিন।'};
+let armed=false;
+$('bk-rest').onclick=()=>{let o;try{o=JSON.parse($('bk-txt').value);if(!o||typeof o!=='object'||!KS.some(k=>Array.isArray(o[k])))throw 0}catch(e){$('bk-msg').textContent='ব্যাকআপ ঠিক নেই। পুরো লেখাটা পেস্ট করুন।';return}
+ if(!armed){armed=true;$('bk-msg').textContent='এখনকার সব হিসাব মুছে এটা বসবে। নিশ্চিত হলে আবার চাপুন।';setTimeout(()=>{armed=false},6000);return}
+ armed=false;KS.forEach(k=>{D[k]=(Array.isArray(o[k])?o[k]:[]).map(t=>({...t,id:String(t.id)}))});save();render();$('bk-msg').textContent='হিসাব বসে গেছে।'};
+render();
+</script>
+</body>
+</html>
