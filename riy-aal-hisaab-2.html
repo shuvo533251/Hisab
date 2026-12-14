@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#065f46" />
-<link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA0M2QyYyIsImRpciI6Imx0ciIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwibGFuZyI6ImJuIiwibmFtZSI6IuCmsOCmv+Cmr+CmvOCmvuCmsiDgprngpr/gprjgpr7gpqwiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoi4Kaw4Ka/4Kav4Ka84Ka+4KayIOCmueCmv+CmuOCmvuCmrCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwNjVmNDYifQ==" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="রিয়াল হিসাব" />
-<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
-<link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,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" />
+<html lang="bn" data-hatch-color-scheme="dark" data-hatch-accent="blue" class=""><head>
+<script>window.__STANDALONE__=true;</script><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="27446c1c-5ee5-4044-8412-6adf076b0f44";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"riy-aal-hisaab-2","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#065f46">
+<link rel="manifest" data-hatch-href="assets/manifest.webmanifest" href="blob:null/0a9fa966-45f6-4d28-a9cc-359746999ca7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="রিয়াল হিসাব">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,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">
 <title>রিয়াল হিসাব</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#eef4f1; --card:#ffffff; --ink:#12211b; --muted:#5d7268;
@@ -90,6 +90,10 @@
     padding:14px;font-size:1.08rem;font-weight:700;box-shadow:0 8px 20px rgba(6,95,70,.35);
   }
   .dl-btn svg{flex:0 0 auto}
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .dl-btn.small{padding:12px 8px;font-size:.98rem}
+  .dl-btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand2);box-shadow:none}
+  @media (prefers-color-scheme: dark){ .dl-btn.ghost{color:#7fd8bb} }
 
   /* ---------- summary ---------- */
   .hero{
@@ -221,6 +225,7 @@
     html{scroll-behavior:auto} #toast{transition:none}
   }
 </style>
+  <style data-hatch-cvm-bundle="" nonce=""></style>
 </head>
 <body>
 <div class="wrap">
@@ -230,33 +235,39 @@
     <p class="tagline">কাস্টমার, নিজের অ্যাকাউন্ট, বেতন-খরচ — সব হিসাব এক জায়গায়</p>
     <div class="monthbar">
       <button class="nav" id="prevMonth" aria-label="আগের মাস">‹</button>
-      <select id="monthSel" aria-label="মাস"></select>
-      <select id="yearSel" class="year" aria-label="বছর"></select>
+      <select id="monthSel" aria-label="মাস"><option value="0">জানুয়ারি</option><option value="1">ফেব্রুয়ারি</option><option value="2">মার্চ</option><option value="3">এপ্রিল</option><option value="4">মে</option><option value="5">জুন</option><option value="6">জুলাই</option><option value="7">আগস্ট</option><option value="8">সেপ্টেম্বর</option><option value="9">অক্টোবর</option><option value="10">নভেম্বর</option><option value="11">ডিসেম্বর</option></select>
+      <select id="yearSel" class="year" aria-label="বছর"><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select>
       <button class="nav" id="nextMonth" aria-label="পরের মাস">›</button>
     </div>
   </header>
 
   <div id="downloadBanner" class="banner-box">
-    <h2>GitHub-এ বসানোর ফাইল</h2>
-    <p>নিচের বাটনে চাপ দিয়ে ফাইলটা ডাউনলোড করো, তারপর তোমার GitHub-এ বসাও। GitHub-এর লিংকটা ফোনে খুলে Chrome-এর ⋮ মেনু থেকে <b>Install</b> দিলে হোম স্ক্রিনে রিয়াল হিসাবের নিজের আইকন আসবে — Google-এর আইকন থাকবে না। আসল হিসাব ওই অ্যাপেই লিখো, ফোনে সেভ থাকবে। এই পেজে লিখলে সেভ থাকবে না।</p>
+    <h2>GitHub-এ বসানোর ফাইল (মোট ৪টা)</h2>
+    <p>আগে শুধু ১টা ফাইল বসানোয় Install দিলে পুরনো <b>টাকার হিসাব</b> অ্যাপটাই আসছিল। এবার তোমার আগের অ্যাপগুলার মতোই আলাদা manifest আর আলাদা আইকনসহ মোট <b>৪টা ফাইল</b> ডাউনলোড করে GitHub-এর <b>Hisab</b> repo-তে একসাথে বসাও। পুরনো টাকার হিসাব অ্যাপটা ডিলেট করো না — ওইটা যেমন আছে থাকবে, রিয়াল হিসাব আলাদা অ্যাপ হবে।</p>
     <button class="dl-btn" id="downloadAppBtn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-      অ্যাপ ফাইল ডাউনলোড করুন
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m6.5 10.5 5.5 5.5 5.5-5.5"></path><path d="M4 20h16"></path></svg>
+      ১. অ্যাপ ফাইল ডাউনলোড করুন
     </button>
+    <div class="dl-grid">
+      <button class="dl-btn small ghost" id="downloadManifestBtn" type="button">২. manifest ফাইল</button>
+      <button class="dl-btn small ghost" id="downloadIcon192Btn" type="button">৩. আইকন (ছোট)</button>
+      <button class="dl-btn small ghost" id="downloadIcon512Btn" type="button">৪. আইকন (বড়)</button>
+    </div>
+    <p style="margin:12px 0 0">৪টা ফাইলই বসানোর পর GitHub-এর লিংকটা খুলে <b>Install</b> দিও। Install-এর পর্দায় <b>রিয়াল হিসাব</b> নাম আর সবুজ আইকন দেখালে তবেই Install করো; টাকার হিসাব দেখালে বাতিল করে দিও। আসল হিসাব ওই অ্যাপেই লিখো, ফোনে সেভ থাকবে। এই পেজে লিখলে সেভ থাকবে না।</p>
   </div>
 
   <div id="installBanner" class="banner-box">
     <button class="banner-close" id="installClose" aria-label="বন্ধ করুন">✕</button>
     <h2>ফোনে অ্যাপ হিসেবে রাখো</h2>
-    <p>Install দিলে হোম স্ক্রিনে রিয়াল হিসাবের নিজের আইকন আসবে, অ্যাপের মতো এক চাপে খুলবে। হিসাব এই ফোনেই সেভ থাকবে।</p>
+    <p>Install দিলে হোম স্ক্রিনে রিয়াল হিসাবের নিজের আইকন আসবে, অ্যাপের মতো এক চাপে খুলবে। হিসাব এই ফোনেই সেভ থাকবে। Install-এর পর্দায় <b>রিয়াল হিসাব</b> নাম আর সবুজ আইকন দেখালেই Install করো; টাকার হিসাব দেখালে বাতিল করে দিও।</p>
     <button class="dl-btn" id="installBtn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m6.5 10.5 5.5 5.5 5.5-5.5"></path><path d="M4 20h16"></path></svg>
       অ্যাপ Install করুন
     </button>
   </div>
 
   <div class="hero">
-    <div class="lbl" id="heroLbl">এই মাসে মোট লাভ</div>
+    <div class="lbl" id="heroLbl">ডিসেম্বর 2026 — মোট লাভ</div>
     <div class="big" id="heroProfit">৳ 0</div>
     <div class="split">
       <span class="chip">কাস্টমার থেকে: <b id="chipCustomer">৳ 0</b></span>
@@ -267,7 +278,7 @@
   <div class="mini-grid">
     <div class="mini"><div class="lbl">মোট বেতন</div><div class="val good" id="miniSalary">৳ 0</div><div class="sub" id="miniSalarySub"></div></div>
     <div class="mini"><div class="lbl">মোট খরচ</div><div class="val bad" id="miniExpense">৳ 0</div><div class="sub" id="miniExpenseSub"></div></div>
-    <div class="mini"><div class="lbl">বেতন থেকে বাকি</div><div class="val" id="miniLeft">৳ 0</div><div class="sub">বেতন − খরচ</div></div>
+    <div class="mini"><div class="lbl">বেতন থেকে বাকি</div><div class="val good" id="miniLeft">৳ 0</div><div class="sub">বেতন − খরচ</div></div>
   </div>
 
   <nav class="tabs" aria-label="বিভাগ">
@@ -284,21 +295,21 @@
     <p class="hint">রিয়াল আর রেট বসালে টাকা অটো হবে। আবার রিয়াল আর টাকা বসালে রেট অটো হবে। আসলে কত টাকা গেলো লিখলে থেকে যাওয়া বা বেশি যাওয়া টাকাটা লাভে যোগ হবে।</p>
     <form id="customerForm">
       <div class="grid">
-        <label class="f">তারিখ<input type="date" id="cDate" /></label>
-        <label class="f">কাস্টমারের নাম<input type="text" id="cName" placeholder="নাম লিখুন" autocomplete="off" /></label>
-        <label class="f">কত রিয়াল দিল<input type="text" inputmode="decimal" id="cRiyal" placeholder="রিয়াল লিখুন" autocomplete="off" /></label>
-        <label class="f">রেট (৳)<input type="text" inputmode="decimal" id="cRate" placeholder="রেট লিখুন" autocomplete="off" /></label>
-        <label class="f">কত টাকা পাঠাবো (৳)<input type="text" inputmode="decimal" id="cTaka" placeholder="অটো হবে" autocomplete="off" /></label>
-        <label class="f">আসলে কত টাকা গেলো (৳)<input type="text" inputmode="decimal" id="cActual" placeholder="যত গেলো" autocomplete="off" /></label>
-        <label class="f full">নোট (ঐচ্ছিক)<input type="text" id="cNote" placeholder="কিছু লিখতে চাইলে" autocomplete="off" /></label>
+        <label class="f">তারিখ<input type="date" id="cDate"></label>
+        <label class="f">কাস্টমারের নাম<input type="text" id="cName" placeholder="নাম লিখুন" autocomplete="off"></label>
+        <label class="f">কত রিয়াল দিল<input type="text" inputmode="decimal" id="cRiyal" placeholder="রিয়াল লিখুন" autocomplete="off"></label>
+        <label class="f">রেট (৳)<input type="text" inputmode="decimal" id="cRate" placeholder="রেট লিখুন" autocomplete="off"></label>
+        <label class="f">কত টাকা পাঠাবো (৳)<input type="text" inputmode="decimal" id="cTaka" placeholder="অটো হবে" autocomplete="off"></label>
+        <label class="f">আসলে কত টাকা গেলো (৳)<input type="text" inputmode="decimal" id="cActual" placeholder="যত গেলো" autocomplete="off"></label>
+        <label class="f full">নোট (ঐচ্ছিক)<input type="text" id="cNote" placeholder="কিছু লিখতে চাইলে" autocomplete="off"></label>
       </div>
       <div class="preview" id="cPreview"></div>
       <button class="submit" type="submit" id="cSubmit">কাস্টমারের হিসাব যোগ করুন</button>
       <button class="cancel-edit" type="button" id="cCancel">সম্পাদনা বাতিল</button>
     </form>
-    <div class="list-title" id="cListTitle">এই মাসের কাস্টমার</div>
-    <div id="cList" data-list></div>
-    <div class="total-row"><span>কাস্টমার থেকে লাভ</span><span id="cTotal">৳ 0</span></div>
+    <div class="list-title" id="cListTitle">ডিসেম্বর 2026-এর কাস্টমার</div>
+    <div id="cList" data-list=""></div>
+    <div class="total-row"><span>কাস্টমার থেকে লাভ</span><span id="cTotal" style="color: var(--good);">৳ 0</span></div>
   </section>
 
   <!-- ============ OWN ACCOUNT ============ -->
@@ -307,20 +318,20 @@
     <p class="hint">সৌদি থেকে বাংলাদেশে নিজের অ্যাকাউন্টে পাঠালে ২.৫% প্রণোদনা লাভে যোগ হবে। প্রণোদনা শুধু নিজের অ্যাকাউন্টের ক্ষেত্রে, কাস্টমারের ক্ষেত্রে নয়।</p>
     <form id="ownForm">
       <div class="grid">
-        <label class="f">তারিখ<input type="date" id="oDate" /></label>
-        <label class="f">কত রিয়াল পাঠালাম<input type="text" inputmode="decimal" id="oRiyal" placeholder="রিয়াল লিখুন" autocomplete="off" /></label>
-        <label class="f">রেট (৳)<input type="text" inputmode="decimal" id="oRate" placeholder="রেট লিখুন" autocomplete="off" /></label>
-        <label class="f">কত টাকা যাবে (৳)<input type="text" inputmode="decimal" id="oTaka" placeholder="অটো হবে" autocomplete="off" /></label>
-        <label class="f">প্রণোদনা %<input type="text" inputmode="decimal" id="oPct" value="2.5" autocomplete="off" /></label>
-        <label class="f">নোট (ঐচ্ছিক)<input type="text" id="oNote" placeholder="কিছু লিখতে চাইলে" autocomplete="off" /></label>
+        <label class="f">তারিখ<input type="date" id="oDate"></label>
+        <label class="f">কত রিয়াল পাঠালাম<input type="text" inputmode="decimal" id="oRiyal" placeholder="রিয়াল লিখুন" autocomplete="off"></label>
+        <label class="f">রেট (৳)<input type="text" inputmode="decimal" id="oRate" placeholder="রেট লিখুন" autocomplete="off"></label>
+        <label class="f">কত টাকা যাবে (৳)<input type="text" inputmode="decimal" id="oTaka" placeholder="অটো হবে" autocomplete="off"></label>
+        <label class="f">প্রণোদনা %<input type="text" inputmode="decimal" id="oPct" value="2.5" autocomplete="off"></label>
+        <label class="f">নোট (ঐচ্ছিক)<input type="text" id="oNote" placeholder="কিছু লিখতে চাইলে" autocomplete="off"></label>
       </div>
       <div class="preview" id="oPreview"></div>
       <button class="submit" type="submit" id="oSubmit">পাঠানোর হিসাব যোগ করুন</button>
       <button class="cancel-edit" type="button" id="oCancel">সম্পাদনা বাতিল</button>
     </form>
-    <div class="list-title" id="oListTitle">এই মাসে নিজের অ্যাকাউন্টে পাঠানো</div>
-    <div id="oList" data-list></div>
-    <div class="total-row"><span>মোট প্রণোদনা (লাভ)</span><span id="oTotal">৳ 0</span></div>
+    <div class="list-title" id="oListTitle">ডিসেম্বর 2026-এ নিজের অ্যাকাউন্টে পাঠানো</div>
+    <div id="oList" data-list=""></div>
+    <div class="total-row"><span>মোট প্রণোদনা (লাভ)</span><span id="oTotal" style="color: var(--good);">৳ 0</span></div>
   </section>
 
   <!-- ============ SALARY / EXPENSE ============ -->
@@ -335,9 +346,9 @@
             <option value="expense">খরচ করলাম</option>
           </select>
         </label>
-        <label class="f">তারিখ<input type="date" id="sDate" /></label>
-        <label class="f">বিবরণ<input type="text" id="sDesc" placeholder="যেমন: মাসের বেতন / বাজার" autocomplete="off" /></label>
-        <label class="f">পরিমাণ<input type="text" inputmode="decimal" id="sAmount" placeholder="0" autocomplete="off" /></label>
+        <label class="f">তারিখ<input type="date" id="sDate"></label>
+        <label class="f">বিবরণ<input type="text" id="sDesc" placeholder="যেমন: মাসের বেতন / বাজার" autocomplete="off"></label>
+        <label class="f">পরিমাণ<input type="text" inputmode="decimal" id="sAmount" placeholder="0" autocomplete="off"></label>
         <label class="f full">মুদ্রা
           <select id="sCurrency">
             <option value="riyal">রিয়াল</option>
@@ -350,12 +361,12 @@
     </form>
     <div class="conv-row">
       <span>রিয়ালকে টাকায় ধরার রেট:</span>
-      <input type="text" inputmode="decimal" id="convRate" value="32.50" aria-label="রিয়ালকে টাকায় ধরার রেট" />
+      <input type="text" inputmode="decimal" id="convRate" value="32.50" aria-label="রিয়ালকে টাকায় ধরার রেট">
       <span>৳</span>
     </div>
-    <div class="list-title" id="sListTitle">এই মাসের বেতন ও খরচ</div>
-    <div id="sList" data-list></div>
-    <div class="total-row"><span>বেতন থেকে বাকি</span><span id="sTotal">৳ 0</span></div>
+    <div class="list-title" id="sListTitle">ডিসেম্বর 2026-এর বেতন ও খরচ</div>
+    <div id="sList" data-list=""></div>
+    <div class="total-row"><span>বেতন থেকে বাকি</span><span id="sTotal" style="color: var(--good);">৳ 0</span></div>
   </section>
 
   <!-- ============ BAKI ============ -->
@@ -364,16 +375,16 @@
     <p class="hint">কে কত রিয়াল বাকি নিল, এখানে লিখে রাখো। এটা আলাদা হিসাব — লাভের সাথে যোগ হয় না। আদায় হয়ে গেলে টিক দিয়ে দিও। সব মাস মিলিয়ে থাকে।</p>
     <form id="bakiForm">
       <div class="grid">
-        <label class="f">নাম<input type="text" id="bName" placeholder="কার কাছে বাকি" autocomplete="off" /></label>
-        <label class="f">তারিখ<input type="date" id="bDate" /></label>
-        <label class="f">কত রিয়াল<input type="text" inputmode="decimal" id="bRiyal" placeholder="0" autocomplete="off" /></label>
-        <label class="f">নোট (ঐচ্ছিক)<input type="text" id="bNote" placeholder="কিছু লিখতে চাইলে" autocomplete="off" /></label>
+        <label class="f">নাম<input type="text" id="bName" placeholder="কার কাছে বাকি" autocomplete="off"></label>
+        <label class="f">তারিখ<input type="date" id="bDate"></label>
+        <label class="f">কত রিয়াল<input type="text" inputmode="decimal" id="bRiyal" placeholder="0" autocomplete="off"></label>
+        <label class="f">নোট (ঐচ্ছিক)<input type="text" id="bNote" placeholder="কিছু লিখতে চাইলে" autocomplete="off"></label>
       </div>
       <button class="submit" type="submit" id="bSubmit">বাকি যোগ করুন</button>
       <button class="cancel-edit" type="button" id="bCancel">সম্পাদনা বাতিল</button>
     </form>
     <div class="list-title">সবার কাছে বাকি</div>
-    <div id="bList" data-list></div>
+    <div id="bList" data-list=""></div>
     <div class="total-row"><span>মোট বাকি পাবো</span><span id="bTotal">0 রিয়াল</span></div>
   </section>
 
@@ -385,572 +396,2366 @@
       <button class="ghost-btn" id="exportBtn" type="button">ব্যাকআপ ডাউনলোড</button>
       <button class="ghost-btn" id="importBtn" type="button">ব্যাকআপ ফিরিয়ে আনুন</button>
     </div>
-    <input type="file" id="importFile" accept=".json,application/json" hidden />
-    <p class="note-small" id="storageNote"></p>
+    <input type="file" id="importFile" accept=".json,application/json" hidden="">
+    <p class="note-small" id="storageNote">GitHub-এ বসানোর পর ওই লিংকের অ্যাপে হিসাব ফোনেই সেভ থাকবে। মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রেখে দিও, যাতে ফোন বদলালেও হিসাব ফিরিয়ে আনা যায়।</p>
   </section>
 
 </div>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" class=""></div>
 
-<script id="app-script">
-(function(){
+
+<script data-hatch-cvm-bundle="" nonce="">(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+(function () {
   "use strict";
+
   var EMBEDDED = false;
-  try{ EMBEDDED = window.self !== window.top; }catch(e){ EMBEDDED = true; }
-  var INSTALLED = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || !!window.navigator.standalone;
-  /* Top-level page (GitHub link, downloaded file, installed app): save on this phone.
-     Embedded in Muse: show the GitHub download banner instead, nothing is saved here. */
+  try {
+    EMBEDDED = window.self !== window.top;
+  } catch (e) {
+    EMBEDDED = true;
+  }
+  var INSTALLED = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches || !!window.navigator.standalone;
   var STANDALONE = !!window.__STANDALONE__ || location.protocol === "file:" || !EMBEDDED;
   if (EMBEDDED && !window.__STANDALONE__) document.documentElement.classList.add("embedded");
-  if (STANDALONE && !INSTALLED && /^https?:$/.test(location.protocol))
-    document.documentElement.classList.add("can-install");
-
-  /* Install prompt (Chrome shows it when the page is on GitHub / a real link) */
+  if (STANDALONE && !INSTALLED && /^https?:$/.test(location.protocol)) document.documentElement.classList.add("can-install");
   var deferredInstall = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault(); deferredInstall = e;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstall = e;
     document.documentElement.classList.add("can-install");
   });
-  window.addEventListener("appinstalled", function(){
+  window.addEventListener("appinstalled", function () {
     document.documentElement.classList.remove("can-install");
     toast("অ্যাপ Install হয়ে গেছে");
   });
-
-  /* If only this one file was put on GitHub (no assets folder), build the
-     manifest from the icons embedded in the file so Install still uses
-     the app's own icon instead of a browser icon. */
   var ICON512 = "data:image/png;base64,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";
-  function injectManifest(){
-    try{
-      var dir = location.pathname.replace(/[^/]*$/, "");
-      var manifest = {
-        name: "রিয়াল হিসাব", short_name: "রিয়াল হিসাব", lang: "bn",
-        start_url: location.pathname, scope: dir, display: "standalone",
-        orientation: "portrait", background_color: "#043d2c", theme_color: "#065f46",
-        icons: [
-          { src: document.querySelector('link[rel="apple-touch-icon"]').href, sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: ICON512, sizes: "512x512", type: "image/png", purpose: "any" },
-          { src: ICON512, sizes: "512x512", type: "image/png", purpose: "maskable" }
-        ]
-      };
-      var link = document.querySelector('link[rel="manifest"]');
-      if (!link){ link = document.createElement("link"); link.rel = "manifest"; document.head.appendChild(link); }
-      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type: "application/manifest+json"}));
-    }catch(e){}
-  }
-  if (STANDALONE && /^https?:$/.test(location.protocol)) injectManifest();
   var LS_KEY = "riyal-hisab-v1";
-  var MONTHS_BN = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-
-  function $(id){ return document.getElementById(id); }
-  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-
-  /* Bengali digits + comma-decimal friendly parsing: "৩২,৫০" -> 32.5, "16,000" -> 16000 */
-  function parseNum(v){
-    if (v==null) return NaN;
-    var s = String(v).trim().replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d);});
-    s = s.replace(/\s+/g,"");
+  var MONTHS_BN = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+  function $(id) {
+    return document.getElementById(id);
+  }
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c];
+    });
+  }
+  function parseNum(v) {
+    if (v == null) return NaN;
+    var s = String(v).trim().replace(/[০-৯]/g, function (d) {
+      return "০১২৩৪৫৬৭৮৯".indexOf(d);
+    });
+    s = s.replace(/\s+/g, "");
     if (!s) return NaN;
-    if (s.indexOf(".")===-1 && /,\d{1,2}$/.test(s)) s = s.replace(",",".");
-    else s = s.replace(/,/g,"");
+    if (s.indexOf(".") === -1 && /,\d{1,2}$/.test(s)) s = s.replace(",", ".");else s = s.replace(/,/g, "");
     var n = parseFloat(s);
     return isNaN(n) ? NaN : n;
   }
-  function fmt(n, dec){
+  function fmt(n, dec) {
     if (!isFinite(n)) n = 0;
-    dec = dec||0;
-    var neg = n < 0; n = Math.abs(n);
-    var s = n.toLocaleString("en-IN",{minimumFractionDigits:dec, maximumFractionDigits:dec});
-    return (neg?"−":"") + s;
+    dec = dec || 0;
+    var neg = n < 0;
+    n = Math.abs(n);
+    var s = n.toLocaleString("en-IN", {
+      minimumFractionDigits: dec,
+      maximumFractionDigits: dec
+    });
+    return (neg ? "−" : "") + s;
   }
-  function fmtTaka(n){ return (n<0?"−৳ ":"৳ ") + fmt(Math.abs(n)); }
-  function fmtRate(n){
+  function fmtTaka(n) {
+    return (n < 0 ? "−৳ " : "৳ ") + fmt(Math.abs(n));
+  }
+  function fmtRate(n) {
     if (!isFinite(n)) return "0";
-    var s = n.toFixed(4).replace(/\.?0+$/,"");
+    var s = n.toFixed(4).replace(/\.?0+$/, "");
     return s;
   }
-  function fmtDate(d){
+  function fmtDate(d) {
     if (!d) return "";
-    var p = d.split("-"); if (p.length!==3) return d;
-    return parseInt(p[2],10) + " " + MONTHS_BN[parseInt(p[1],10)-1] + " " + p[0];
+    var p = d.split("-");
+    if (p.length !== 3) return d;
+    return parseInt(p[2], 10) + " " + MONTHS_BN[parseInt(p[1], 10) - 1] + " " + p[0];
   }
-
-  /* ---------------- state ---------------- */
-  var state = { months:{}, baki:[], lastRate:32.5 };
-  function load(){
+  var state = {
+    months: {},
+    baki: [],
+    lastRate: 32.5
+  };
+  function load() {
     if (!STANDALONE) return;
-    try{
+    try {
       var raw = localStorage.getItem(LS_KEY);
-      if (raw){ var p = JSON.parse(raw); if (p && p.months) state = p; }
-    }catch(e){}
+      if (raw) {
+        var p = JSON.parse(raw);
+        if (p && p.months) state = p;
+      }
+    } catch (e) {}
   }
-  function save(){
+  function save() {
     if (!STANDALONE) return;
-    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+    } catch (e) {}
   }
-  function monthData(key){
-    if (!state.months[key]) state.months[key] = { customers:[], own:[], salary:[], expense:[], convRate: state.lastRate||32.5 };
+  function monthData(key) {
+    if (!state.months[key]) state.months[key] = {
+      customers: [],
+      own: [],
+      salary: [],
+      expense: [],
+      convRate: state.lastRate || 32.5
+    };
     var m = state.months[key];
-    ["customers","own","salary","expense"].forEach(function(k){ if(!Array.isArray(m[k])) m[k]=[]; });
-    if (!m.convRate) m.convRate = state.lastRate||32.5;
+    ["customers", "own", "salary", "expense"].forEach(function (k) {
+      if (!Array.isArray(m[k])) m[k] = [];
+    });
+    if (!m.convRate) m.convRate = state.lastRate || 32.5;
     return m;
   }
-
   var now = new Date();
-  var curYear = now.getFullYear(), curMonth = now.getMonth(); /* 0-based */
-  function monthKey(){ return curYear + "-" + String(curMonth+1).padStart(2,"0"); }
-  function defaultDate(){
-    if (curYear===now.getFullYear() && curMonth===now.getMonth())
-      return curYear+"-"+String(curMonth+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-    return monthKey()+"-01";
+  var curYear = now.getFullYear(),
+    curMonth = now.getMonth();
+  function monthKey() {
+    return curYear + "-" + String(curMonth + 1).padStart(2, "0");
   }
-
-  /* ---------------- toast ---------------- */
-  var toastTimer=null;
-  function toast(msg){
-    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  function defaultDate() {
+    if (curYear === now.getFullYear() && curMonth === now.getMonth()) return curYear + "-" + String(curMonth + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    return monthKey() + "-01";
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer=setTimeout(function(){ t.classList.remove("show"); },2600);
+    toastTimer = setTimeout(function () {
+      t.classList.remove("show");
+    }, 2600);
   }
-
-  /* ---------------- month selector ---------------- */
-  var monthSel=$("monthSel"), yearSel=$("yearSel");
-  MONTHS_BN.forEach(function(m,i){
-    var o=document.createElement("option"); o.value=i; o.textContent=m; monthSel.appendChild(o);
+  var monthSel = $("monthSel"),
+    yearSel = $("yearSel");
+  MONTHS_BN.forEach(function (m, i) {
+    var o = document.createElement("option");
+    o.value = i;
+    o.textContent = m;
+    monthSel.appendChild(o);
   });
-  for (var y=now.getFullYear()-3; y<=now.getFullYear()+2; y++){
-    var oy=document.createElement("option"); oy.value=y; oy.textContent=y; yearSel.appendChild(oy);
+  for (var y = now.getFullYear() - 3; y <= now.getFullYear() + 2; y++) {
+    var oy = document.createElement("option");
+    oy.value = y;
+    oy.textContent = y;
+    yearSel.appendChild(oy);
   }
-  function syncMonthUI(){
-    monthSel.value=curMonth; yearSel.value=curYear;
-    ["cDate","oDate","sDate","bDate"].forEach(function(id){ if(!$(id).value) $(id).value=defaultDate(); });
-    var label = MONTHS_BN[curMonth]+" "+curYear;
-    $("heroLbl").textContent = label+" — মোট লাভ";
-    $("cListTitle").textContent = label+"-এর কাস্টমার";
-    $("oListTitle").textContent = label+"-এ নিজের অ্যাকাউন্টে পাঠানো";
-    $("sListTitle").textContent = label+"-এর বেতন ও খরচ";
+  function syncMonthUI() {
+    monthSel.value = curMonth;
+    yearSel.value = curYear;
+    ["cDate", "oDate", "sDate", "bDate"].forEach(function (id) {
+      if (!$(id).value) $(id).value = defaultDate();
+    });
+    var label = MONTHS_BN[curMonth] + " " + curYear;
+    $("heroLbl").textContent = label + " — মোট লাভ";
+    $("cListTitle").textContent = label + "-এর কাস্টমার";
+    $("oListTitle").textContent = label + "-এ নিজের অ্যাকাউন্টে পাঠানো";
+    $("sListTitle").textContent = label + "-এর বেতন ও খরচ";
   }
-  function setMonth(y,m){
-    curYear=y; curMonth=m;
-    ["cDate","oDate","sDate","bDate"].forEach(function(id){ $(id).value=defaultDate(); });
+  function setMonth(y, m) {
+    curYear = y;
+    curMonth = m;
+    ["cDate", "oDate", "sDate", "bDate"].forEach(function (id) {
+      $(id).value = defaultDate();
+    });
     cancelAllEdits();
-    syncMonthUI(); render();
+    syncMonthUI();
+    render();
   }
-  monthSel.addEventListener("change",function(){ setMonth(curYear, parseInt(monthSel.value,10)); });
-  yearSel.addEventListener("change",function(){ setMonth(parseInt(yearSel.value,10), curMonth); });
-  $("prevMonth").addEventListener("click",function(){ var m=curMonth-1,y=curYear; if(m<0){m=11;y--;} setMonth(y,m); });
-  $("nextMonth").addEventListener("click",function(){ var m=curMonth+1,y=curYear; if(m>11){m=0;y++;} setMonth(y,m); });
-
-  /* ---------------- two-way riyal/rate/taka ---------------- */
-  function wireTwoWay(riyalEl, rateEl, takaEl, onChange){
-    function fromRate(){
-      var r=parseNum(riyalEl.value), rate=parseNum(rateEl.value);
-      if (r>0 && rate>0) takaEl.value = Math.round(r*rate);
+  monthSel.addEventListener("change", function () {
+    setMonth(curYear, parseInt(monthSel.value, 10));
+  });
+  yearSel.addEventListener("change", function () {
+    setMonth(parseInt(yearSel.value, 10), curMonth);
+  });
+  $("prevMonth").addEventListener("click", function () {
+    var m = curMonth - 1,
+      y = curYear;
+    if (m < 0) {
+      m = 11;
+      y--;
+    }
+    setMonth(y, m);
+  });
+  $("nextMonth").addEventListener("click", function () {
+    var m = curMonth + 1,
+      y = curYear;
+    if (m > 11) {
+      m = 0;
+      y++;
+    }
+    setMonth(y, m);
+  });
+  function wireTwoWay(riyalEl, rateEl, takaEl, onChange) {
+    function fromRate() {
+      var r = parseNum(riyalEl.value),
+        rate = parseNum(rateEl.value);
+      if (r > 0 && rate > 0) takaEl.value = Math.round(r * rate);
       onChange();
     }
-    function fromTaka(){
-      var r=parseNum(riyalEl.value), t=parseNum(takaEl.value);
-      if (r>0 && t>0) rateEl.value = fmtRate(t/r);
+    function fromTaka() {
+      var r = parseNum(riyalEl.value),
+        t = parseNum(takaEl.value);
+      if (r > 0 && t > 0) rateEl.value = fmtRate(t / r);
       onChange();
     }
     riyalEl.addEventListener("input", fromRate);
     rateEl.addEventListener("input", fromRate);
     takaEl.addEventListener("input", fromTaka);
   }
-
-  /* ---------------- customer ---------------- */
-  var cEditId=null;
-  function customerPreview(){
-    var r=parseNum($("cRiyal").value), rate=parseNum($("cRate").value),
-        t=parseNum($("cTaka").value), a=parseNum($("cActual").value);
-    var box=$("cPreview");
-    if (!(r>0) || !(t>0)){ box.className="preview"; box.innerHTML=""; return; }
-    var html = r+" রিয়াল × রেট "+fmtRate(rate)+" = <b>"+fmtTaka(t)+"</b> পাঠাতে হবে।";
-    if (a>0){
-      var diff=t-a;
-      if (diff>0) html += "<br>আসলে গেলো "+fmtTaka(a)+" — <span class='p-good'>"+fmtTaka(diff)+" থেকে গেলো (লাভ)</span>";
-      else if (diff<0) html += "<br>আসলে গেলো "+fmtTaka(a)+" — <span class='p-bad'>"+fmtTaka(-diff)+" বেশি গেলো (ক্ষতি)</span>";
-      else html += "<br>আসলে গেলো "+fmtTaka(a)+" — লাভ-ক্ষতি নেই।";
+  var cEditId = null;
+  function customerPreview() {
+    var r = parseNum($("cRiyal").value),
+      rate = parseNum($("cRate").value),
+      t = parseNum($("cTaka").value),
+      a = parseNum($("cActual").value);
+    var box = $("cPreview");
+    if (!(r > 0) || !(t > 0)) {
+      box.className = "preview";
+      __tunnel.setInnerHTML(box, "", "innerHTML");
+      return;
+    }
+    var html = r + " রিয়াল × রেট " + fmtRate(rate) + " = <b>" + fmtTaka(t) + "</b> পাঠাতে হবে।";
+    if (a > 0) {
+      var diff = t - a;
+      if (diff > 0) html += "<br>আসলে গেলো " + fmtTaka(a) + " — <span class='p-good'>" + fmtTaka(diff) + " থেকে গেলো (লাভ)</span>";else if (diff < 0) html += "<br>আসলে গেলো " + fmtTaka(a) + " — <span class='p-bad'>" + fmtTaka(-diff) + " বেশি গেলো (ক্ষতি)</span>";else html += "<br>আসলে গেলো " + fmtTaka(a) + " — লাভ-ক্ষতি নেই।";
     } else {
       html += "<br>আসলে কত টাকা গেলো লিখলে লাভ-ক্ষতি এখানে দেখা যাবে।";
     }
-    box.innerHTML=html; box.className="preview show";
+    __tunnel.setInnerHTML(box, html, "innerHTML");
+    box.className = "preview show";
   }
-  wireTwoWay($("cRiyal"),$("cRate"),$("cTaka"),customerPreview);
-  $("cActual").addEventListener("input",customerPreview);
-
-  $("customerForm").addEventListener("submit",function(e){
+  wireTwoWay($("cRiyal"), $("cRate"), $("cTaka"), customerPreview);
+  $("cActual").addEventListener("input", customerPreview);
+  $("customerForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var r=parseNum($("cRiyal").value), rate=parseNum($("cRate").value),
-        t=parseNum($("cTaka").value), a=parseNum($("cActual").value);
-    if (!(r>0) || !(t>0)){ toast("রিয়াল আর টাকার পরিমাণ লিখুন"); return; }
-    if (!(rate>0)) rate=t/r;
-    var entry={ id:cEditId||uid(), date:$("cDate").value||defaultDate(), name:$("cName").value.trim(),
-      riyal:r, rate:rate, taka:t, actual:(a>0?a:t), note:$("cNote").value.trim() };
-    var m=monthData(monthKey());
-    if (cEditId){ m.customers=m.customers.map(function(x){return x.id===cEditId?entry:x;}); }
-    else m.customers.unshift(entry);
-    state.lastRate=rate;
-    save(); resetCustomerForm(); render();
-    toast(cEditId?"হিসাব ঠিক করা হয়েছে":"কাস্টমারের হিসাব যোগ হয়েছে");
-    cEditId=null; $("cSubmit").textContent="কাস্টমারের হিসাব যোগ করুন"; $("cCancel").className="cancel-edit";
-  });
-  function resetCustomerForm(){
-    ["cName","cRiyal","cTaka","cActual","cNote"].forEach(function(id){$(id).value="";});
-    $("cRate").value=fmtRate(state.lastRate||32.5);
-    $("cDate").value=defaultDate();
-    customerPreview();
-  }
-  $("cCancel").addEventListener("click",function(){
-    cEditId=null; resetCustomerForm();
-    $("cSubmit").textContent="কাস্টমারের হিসাব যোগ করুন"; $("cCancel").className="cancel-edit";
-  });
-
-  /* ---------------- own account ---------------- */
-  var oEditId=null;
-  function ownPreview(){
-    var r=parseNum($("oRiyal").value), rate=parseNum($("oRate").value),
-        t=parseNum($("oTaka").value), pct=parseNum($("oPct").value);
-    var box=$("oPreview");
-    if (!(r>0) || !(t>0)){ box.className="preview"; box.innerHTML=""; return; }
-    if (!(pct>=0)) pct=2.5;
-    var inc=t*pct/100;
-    box.innerHTML = r+" রিয়াল × রেট "+fmtRate(rate)+" = <b>"+fmtTaka(t)+"</b> যাবে।<br>"+
-      fmtRate(pct)+"% প্রণোদনা: <span class='p-good'>"+fmtTaka(Math.round(inc))+" লাভ</span>"+
-      " — মোট পাবেন <b>"+fmtTaka(Math.round(t+inc))+"</b>।";
-    box.className="preview show";
-  }
-  wireTwoWay($("oRiyal"),$("oRate"),$("oTaka"),ownPreview);
-  $("oPct").addEventListener("input",ownPreview);
-
-  $("ownForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var r=parseNum($("oRiyal").value), rate=parseNum($("oRate").value),
-        t=parseNum($("oTaka").value), pct=parseNum($("oPct").value);
-    if (!(r>0) || !(t>0)){ toast("রিয়াল আর টাকার পরিমাণ লিখুন"); return; }
-    if (!(rate>0)) rate=t/r;
-    if (!(pct>=0)) pct=2.5;
-    var entry={ id:oEditId||uid(), date:$("oDate").value||defaultDate(),
-      riyal:r, rate:rate, taka:t, pct:pct, note:$("oNote").value.trim() };
-    var m=monthData(monthKey());
-    if (oEditId){ m.own=m.own.map(function(x){return x.id===oEditId?entry:x;}); }
-    else m.own.unshift(entry);
-    state.lastRate=rate;
-    save(); resetOwnForm(); render();
-    toast(oEditId?"হিসাব ঠিক করা হয়েছে":"পাঠানোর হিসাব যোগ হয়েছে");
-    oEditId=null; $("oSubmit").textContent="পাঠানোর হিসাব যোগ করুন"; $("oCancel").className="cancel-edit";
-  });
-  function resetOwnForm(){
-    ["oRiyal","oTaka","oNote"].forEach(function(id){$(id).value="";});
-    $("oRate").value=fmtRate(state.lastRate||32.5);
-    $("oPct").value="2.5";
-    $("oDate").value=defaultDate();
-    ownPreview();
-  }
-  $("oCancel").addEventListener("click",function(){
-    oEditId=null; resetOwnForm();
-    $("oSubmit").textContent="পাঠানোর হিসাব যোগ করুন"; $("oCancel").className="cancel-edit";
-  });
-
-  /* ---------------- salary / expense ---------------- */
-  var sEditId=null, sEditKind=null;
-  $("salaryForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var amt=parseNum($("sAmount").value);
-    if (!(amt>0)){ toast("পরিমাণ লিখুন"); return; }
-    var kind=$("sKind").value;
-    var entry={ id:sEditId||uid(), date:$("sDate").value||defaultDate(),
-      desc:$("sDesc").value.trim(), amount:amt, currency:$("sCurrency").value };
-    var m=monthData(monthKey());
-    if (sEditId && sEditKind && sEditKind!==kind){
-      m[sEditKind]=m[sEditKind].filter(function(x){return x.id!==sEditId;});
-      m[kind].unshift(entry);
-    } else if (sEditId){
-      m[kind]=m[kind].map(function(x){return x.id===sEditId?entry:x;});
-    } else m[kind].unshift(entry);
-    save(); resetSalaryForm(); render();
-    toast(sEditId?"হিসাব ঠিক করা হয়েছে":(kind==="salary"?"বেতন যোগ হয়েছে":"খরচ যোগ হয়েছে"));
-    sEditId=null; sEditKind=null; $("sSubmit").textContent="যোগ করুন"; $("sCancel").className="cancel-edit";
-  });
-  function resetSalaryForm(){
-    $("sDesc").value=""; $("sAmount").value=""; $("sDate").value=defaultDate();
-  }
-  $("sCancel").addEventListener("click",function(){
-    sEditId=null; sEditKind=null; resetSalaryForm();
-    $("sSubmit").textContent="যোগ করুন"; $("sCancel").className="cancel-edit";
-  });
-  $("convRate").addEventListener("input",function(){
-    var v=parseNum($("convRate").value);
-    if (v>0){ monthData(monthKey()).convRate=v; state.lastRate=v; save(); render(); }
-  });
-
-  /* ---------------- baki ---------------- */
-  var bEditId=null;
-  $("bakiForm").addEventListener("submit",function(e){
-    e.preventDefault();
-    var r=parseNum($("bRiyal").value);
-    if (!(r>0)){ toast("কত রিয়াল বাকি, লিখুন"); return; }
-    var old = bEditId ? state.baki.filter(function(x){return x.id===bEditId;})[0] : null;
-    var entry={ id:bEditId||uid(), date:$("bDate").value||defaultDate(),
-      name:$("bName").value.trim(), riyal:r, note:$("bNote").value.trim(),
-      paid: old ? !!old.paid : false };
-    if (bEditId){ state.baki=state.baki.map(function(x){return x.id===bEditId?entry:x;}); }
-    else state.baki.unshift(entry);
-    save(); resetBakiForm(); render();
-    toast(bEditId?"হিসাব ঠিক করা হয়েছে":"বাকি যোগ হয়েছে");
-    bEditId=null; $("bSubmit").textContent="বাকি যোগ করুন"; $("bCancel").className="cancel-edit";
-  });
-  function resetBakiForm(){
-    ["bName","bRiyal","bNote"].forEach(function(id){$(id).value="";});
-    $("bDate").value=defaultDate();
-  }
-  $("bCancel").addEventListener("click",function(){
-    bEditId=null; resetBakiForm();
-    $("bSubmit").textContent="বাকি যোগ করুন"; $("bCancel").className="cancel-edit";
-  });
-
-  function cancelAllEdits(){
-    cEditId=oEditId=sEditId=bEditId=null; sEditKind=null;
-    $("cSubmit").textContent="কাস্টমারের হিসাব যোগ করুন";
-    $("oSubmit").textContent="পাঠানোর হিসাব যোগ করুন";
-    $("sSubmit").textContent="যোগ করুন";
-    $("bSubmit").textContent="বাকি যোগ করুন";
-    ["cCancel","oCancel","sCancel","bCancel"].forEach(function(id){$(id).className="cancel-edit";});
-  }
-
-  /* ---------------- render ---------------- */
-  function entryButtons(kind,id){
-    return '<button type="button" class="icon-btn" data-act="edit" data-kind="'+kind+'" data-id="'+id+'" aria-label="ঠিক করুন">✎</button>'+
-           '<button type="button" class="icon-btn del" data-act="del" data-kind="'+kind+'" data-id="'+id+'" aria-label="মুছুন">✕</button>';
-  }
-  function render(){
-    var m=monthData(monthKey());
-    var conv=m.convRate||32.5;
-    if (document.activeElement!==$("convRate")) $("convRate").value=fmtRate(conv);
-
-    /* customers */
-    var cProfit=0, cHtml="";
-    m.customers.forEach(function(x){
-      var diff=x.taka-x.actual; cProfit+=diff;
-      var diffTxt = diff>0 ? '<span style="color:var(--good);font-weight:700">+'+fmtTaka(diff)+' লাভ</span>'
-        : diff<0 ? '<span style="color:var(--bad);font-weight:700">'+fmtTaka(diff)+' ক্ষতি</span>'
-        : '<span style="color:var(--muted)">লাভ-ক্ষতি নেই</span>';
-      cHtml+='<div class="entry"><div class="main">'+
-        '<div class="name">'+esc(x.name||"কাস্টমার")+'</div>'+
-        '<div class="meta">'+fmtDate(x.date)+' · '+fmt(x.riyal)+' রিয়াল × রেট '+fmtRate(x.rate)+
-        '<br>পাঠাবো '+fmtTaka(x.taka)+' · আসলে গেলো '+fmtTaka(x.actual)+
-        (x.note?'<br>'+esc(x.note):'')+'</div></div>'+
-        '<div class="amt"><div class="a1">'+fmtTaka(x.taka)+'</div><div class="a2">'+diffTxt+'</div></div>'+
-        entryButtons("customers",x.id)+'</div>';
-    });
-    $("cList").innerHTML = cHtml || '<div class="empty">এই মাসে এখনো কোনো কাস্টমারের হিসাব নেই। উপরে লিখে যোগ করো।</div>';
-    $("cTotal").textContent=fmtTaka(Math.round(cProfit));
-    $("cTotal").style.color = cProfit<0 ? "var(--bad)" : "var(--good)";
-
-    /* own */
-    var oProfit=0, oHtml="";
-    m.own.forEach(function(x){
-      var inc=Math.round(x.taka*(x.pct==null?2.5:x.pct)/100); oProfit+=inc;
-      oHtml+='<div class="entry"><div class="main">'+
-        '<div class="name">নিজের অ্যাকাউন্টে</div>'+
-        '<div class="meta">'+fmtDate(x.date)+' · '+fmt(x.riyal)+' রিয়াল × রেট '+fmtRate(x.rate)+
-        '<br>যাবে '+fmtTaka(x.taka)+' · প্রণোদনা '+fmtRate(x.pct==null?2.5:x.pct)+'%'+
-        (x.note?'<br>'+esc(x.note):'')+'</div></div>'+
-        '<div class="amt"><div class="a1">'+fmtTaka(x.taka)+'</div>'+
-        '<div class="a2" style="color:var(--good);font-weight:700">+'+fmtTaka(inc)+' লাভ</div></div>'+
-        entryButtons("own",x.id)+'</div>';
-    });
-    $("oList").innerHTML = oHtml || '<div class="empty">এই মাসে নিজের অ্যাকাউন্টে পাঠানোর হিসাব নেই।</div>';
-    $("oTotal").textContent=fmtTaka(oProfit);
-    $("oTotal").style.color="var(--good)";
-
-    /* salary / expense */
-    function sumSE(list){
-      var taka=0, riyalPart=0;
-      list.forEach(function(x){
-        if (x.currency==="riyal"){ taka+=x.amount*conv; riyalPart+=x.amount; }
-        else taka+=x.amount;
-      });
-      return {taka:Math.round(taka), riyal:riyalPart};
-    }
-    var sal=sumSE(m.salary), exp=sumSE(m.expense);
-    var seItems=[];
-    m.salary.forEach(function(x){ seItems.push({kind:"salary",x:x}); });
-    m.expense.forEach(function(x){ seItems.push({kind:"expense",x:x}); });
-    seItems.sort(function(a,b){ return (b.x.date||"").localeCompare(a.x.date||""); });
-    var sHtml="";
-    seItems.forEach(function(it){
-      var x=it.x, isSal=it.kind==="salary";
-      var amtTxt = x.currency==="riyal" ? fmt(x.amount)+" রিয়াল" : fmtTaka(x.amount);
-      var takaTxt = x.currency==="riyal" ? " ≈ "+fmtTaka(Math.round(x.amount*conv)) : "";
-      sHtml+='<div class="entry"><div class="main">'+
-        '<div class="name">'+(isSal?"বেতন":"খরচ")+(x.desc?" — "+esc(x.desc):"")+'</div>'+
-        '<div class="meta">'+fmtDate(x.date)+takaTxt+'</div></div>'+
-        '<div class="amt"><div class="a1" style="color:'+(isSal?"var(--good)":"var(--bad)")+'">'+(isSal?"+":"−")+amtTxt+'</div></div>'+
-        entryButtons(it.kind,x.id)+'</div>';
-    });
-    $("sList").innerHTML = sHtml || '<div class="empty">এই মাসে বেতন বা খরচের হিসাব নেই।</div>';
-    var left=sal.taka-exp.taka;
-    $("sTotal").textContent=fmtTaka(left);
-    $("sTotal").style.color = left<0 ? "var(--bad)" : "var(--good)";
-
-    /* baki (all months) */
-    var bTotal=0, bHtml="";
-    state.baki.forEach(function(x){
-      if (!x.paid) bTotal+=x.riyal;
-      bHtml+='<div class="entry'+(x.paid?" paid":"")+'"><div class="main">'+
-        '<div class="name">'+esc(x.name||"নাম নেই")+'</div>'+
-        '<div class="meta">'+fmtDate(x.date)+(x.note?" · "+esc(x.note):"")+'</div>'+
-        '<label class="paid-toggle"><input type="checkbox" data-act="paid" data-id="'+x.id+'"'+(x.paid?" checked":"")+' /> আদায় হয়েছে</label>'+
-        '</div>'+
-        '<div class="amt"><div class="a1">'+fmt(x.riyal)+' রিয়াল</div></div>'+
-        entryButtons("baki",x.id)+'</div>';
-    });
-    $("bList").innerHTML = bHtml || '<div class="empty">কারো কাছে বাকি নেই।</div>';
-    $("bTotal").textContent=fmt(bTotal)+" রিয়াল";
-
-    /* summary */
-    var totalProfit=Math.round(cProfit)+oProfit;
-    $("heroProfit").textContent=fmtTaka(totalProfit);
-    $("heroProfit").className="big"+(totalProfit<0?" neg":"");
-    $("chipCustomer").textContent=fmtTaka(Math.round(cProfit));
-    $("chipOwn").textContent=fmtTaka(oProfit);
-    $("miniSalary").textContent=fmtTaka(sal.taka);
-    $("miniSalarySub").textContent=sal.riyal?("এর মধ্যে "+fmt(sal.riyal)+" রিয়াল"):"";
-    $("miniExpense").textContent=fmtTaka(exp.taka);
-    $("miniExpenseSub").textContent=exp.riyal?("এর মধ্যে "+fmt(exp.riyal)+" রিয়াল"):"";
-    $("miniLeft").textContent=fmtTaka(left);
-    $("miniLeft").className="val "+(left<0?"bad":"good");
-  }
-
-  /* edit / delete / paid (event delegation) */
-  document.addEventListener("click",function(e){
-    var btn=e.target.closest ? e.target.closest("[data-act]") : null;
-    if (!btn || btn.tagName!=="BUTTON") return;
-    var kind=btn.getAttribute("data-kind"), id=btn.getAttribute("data-id"), act=btn.getAttribute("data-act");
-    var m=monthData(monthKey());
-    var list = kind==="baki" ? state.baki : m[kind];
-    var item = list.filter(function(x){return x.id===id;})[0];
-    if (!item) return;
-    if (act==="del"){
-      if (kind==="baki") state.baki=state.baki.filter(function(x){return x.id!==id;});
-      else m[kind]=m[kind].filter(function(x){return x.id!==id;});
-      save(); render(); toast("মুছে ফেলা হয়েছে");
+    var r = parseNum($("cRiyal").value),
+      rate = parseNum($("cRate").value),
+      t = parseNum($("cTaka").value),
+      a = parseNum($("cActual").value);
+    if (!(r > 0) || !(t > 0)) {
+      toast("রিয়াল আর টাকার পরিমাণ লিখুন");
       return;
     }
-    if (act==="edit"){
-      if (kind==="customers"){
-        cEditId=id;
-        $("cDate").value=item.date; $("cName").value=item.name||"";
-        $("cRiyal").value=item.riyal; $("cRate").value=fmtRate(item.rate);
-        $("cTaka").value=item.taka; $("cActual").value=item.actual; $("cNote").value=item.note||"";
-        $("cSubmit").textContent="ঠিক করে সেভ করুন"; $("cCancel").className="cancel-edit show";
+    if (!(rate > 0)) rate = t / r;
+    var entry = {
+      id: cEditId || uid(),
+      date: $("cDate").value || defaultDate(),
+      name: $("cName").value.trim(),
+      riyal: r,
+      rate: rate,
+      taka: t,
+      actual: a > 0 ? a : t,
+      note: $("cNote").value.trim()
+    };
+    var m = monthData(monthKey());
+    if (cEditId) {
+      m.customers = m.customers.map(function (x) {
+        return x.id === cEditId ? entry : x;
+      });
+    } else m.customers.unshift(entry);
+    state.lastRate = rate;
+    save();
+    resetCustomerForm();
+    render();
+    toast(cEditId ? "হিসাব ঠিক করা হয়েছে" : "কাস্টমারের হিসাব যোগ হয়েছে");
+    cEditId = null;
+    $("cSubmit").textContent = "কাস্টমারের হিসাব যোগ করুন";
+    $("cCancel").className = "cancel-edit";
+  });
+  function resetCustomerForm() {
+    ["cName", "cRiyal", "cTaka", "cActual", "cNote"].forEach(function (id) {
+      $(id).value = "";
+    });
+    $("cRate").value = fmtRate(state.lastRate || 32.5);
+    $("cDate").value = defaultDate();
+    customerPreview();
+  }
+  $("cCancel").addEventListener("click", function () {
+    cEditId = null;
+    resetCustomerForm();
+    $("cSubmit").textContent = "কাস্টমারের হিসাব যোগ করুন";
+    $("cCancel").className = "cancel-edit";
+  });
+  var oEditId = null;
+  function ownPreview() {
+    var r = parseNum($("oRiyal").value),
+      rate = parseNum($("oRate").value),
+      t = parseNum($("oTaka").value),
+      pct = parseNum($("oPct").value);
+    var box = $("oPreview");
+    if (!(r > 0) || !(t > 0)) {
+      box.className = "preview";
+      __tunnel.setInnerHTML(box, "", "innerHTML");
+      return;
+    }
+    if (!(pct >= 0)) pct = 2.5;
+    var inc = t * pct / 100;
+    __tunnel.setInnerHTML(box, r + " রিয়াল × রেট " + fmtRate(rate) + " = <b>" + fmtTaka(t) + "</b> যাবে।<br>" + fmtRate(pct) + "% প্রণোদনা: <span class='p-good'>" + fmtTaka(Math.round(inc)) + " লাভ</span>" + " — মোট পাবেন <b>" + fmtTaka(Math.round(t + inc)) + "</b>।", "innerHTML");
+    box.className = "preview show";
+  }
+  wireTwoWay($("oRiyal"), $("oRate"), $("oTaka"), ownPreview);
+  $("oPct").addEventListener("input", ownPreview);
+  $("ownForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = parseNum($("oRiyal").value),
+      rate = parseNum($("oRate").value),
+      t = parseNum($("oTaka").value),
+      pct = parseNum($("oPct").value);
+    if (!(r > 0) || !(t > 0)) {
+      toast("রিয়াল আর টাকার পরিমাণ লিখুন");
+      return;
+    }
+    if (!(rate > 0)) rate = t / r;
+    if (!(pct >= 0)) pct = 2.5;
+    var entry = {
+      id: oEditId || uid(),
+      date: $("oDate").value || defaultDate(),
+      riyal: r,
+      rate: rate,
+      taka: t,
+      pct: pct,
+      note: $("oNote").value.trim()
+    };
+    var m = monthData(monthKey());
+    if (oEditId) {
+      m.own = m.own.map(function (x) {
+        return x.id === oEditId ? entry : x;
+      });
+    } else m.own.unshift(entry);
+    state.lastRate = rate;
+    save();
+    resetOwnForm();
+    render();
+    toast(oEditId ? "হিসাব ঠিক করা হয়েছে" : "পাঠানোর হিসাব যোগ হয়েছে");
+    oEditId = null;
+    $("oSubmit").textContent = "পাঠানোর হিসাব যোগ করুন";
+    $("oCancel").className = "cancel-edit";
+  });
+  function resetOwnForm() {
+    ["oRiyal", "oTaka", "oNote"].forEach(function (id) {
+      $(id).value = "";
+    });
+    $("oRate").value = fmtRate(state.lastRate || 32.5);
+    $("oPct").value = "2.5";
+    $("oDate").value = defaultDate();
+    ownPreview();
+  }
+  $("oCancel").addEventListener("click", function () {
+    oEditId = null;
+    resetOwnForm();
+    $("oSubmit").textContent = "পাঠানোর হিসাব যোগ করুন";
+    $("oCancel").className = "cancel-edit";
+  });
+  var sEditId = null,
+    sEditKind = null;
+  $("salaryForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var amt = parseNum($("sAmount").value);
+    if (!(amt > 0)) {
+      toast("পরিমাণ লিখুন");
+      return;
+    }
+    var kind = $("sKind").value;
+    var entry = {
+      id: sEditId || uid(),
+      date: $("sDate").value || defaultDate(),
+      desc: $("sDesc").value.trim(),
+      amount: amt,
+      currency: $("sCurrency").value
+    };
+    var m = monthData(monthKey());
+    if (sEditId && sEditKind && sEditKind !== kind) {
+      m[sEditKind] = m[sEditKind].filter(function (x) {
+        return x.id !== sEditId;
+      });
+      m[kind].unshift(entry);
+    } else if (sEditId) {
+      m[kind] = m[kind].map(function (x) {
+        return x.id === sEditId ? entry : x;
+      });
+    } else m[kind].unshift(entry);
+    save();
+    resetSalaryForm();
+    render();
+    toast(sEditId ? "হিসাব ঠিক করা হয়েছে" : kind === "salary" ? "বেতন যোগ হয়েছে" : "খরচ যোগ হয়েছে");
+    sEditId = null;
+    sEditKind = null;
+    $("sSubmit").textContent = "যোগ করুন";
+    $("sCancel").className = "cancel-edit";
+  });
+  function resetSalaryForm() {
+    $("sDesc").value = "";
+    $("sAmount").value = "";
+    $("sDate").value = defaultDate();
+  }
+  $("sCancel").addEventListener("click", function () {
+    sEditId = null;
+    sEditKind = null;
+    resetSalaryForm();
+    $("sSubmit").textContent = "যোগ করুন";
+    $("sCancel").className = "cancel-edit";
+  });
+  $("convRate").addEventListener("input", function () {
+    var v = parseNum($("convRate").value);
+    if (v > 0) {
+      monthData(monthKey()).convRate = v;
+      state.lastRate = v;
+      save();
+      render();
+    }
+  });
+  var bEditId = null;
+  $("bakiForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var r = parseNum($("bRiyal").value);
+    if (!(r > 0)) {
+      toast("কত রিয়াল বাকি, লিখুন");
+      return;
+    }
+    var old = bEditId ? state.baki.filter(function (x) {
+      return x.id === bEditId;
+    })[0] : null;
+    var entry = {
+      id: bEditId || uid(),
+      date: $("bDate").value || defaultDate(),
+      name: $("bName").value.trim(),
+      riyal: r,
+      note: $("bNote").value.trim(),
+      paid: old ? !!old.paid : false
+    };
+    if (bEditId) {
+      state.baki = state.baki.map(function (x) {
+        return x.id === bEditId ? entry : x;
+      });
+    } else state.baki.unshift(entry);
+    save();
+    resetBakiForm();
+    render();
+    toast(bEditId ? "হিসাব ঠিক করা হয়েছে" : "বাকি যোগ হয়েছে");
+    bEditId = null;
+    $("bSubmit").textContent = "বাকি যোগ করুন";
+    $("bCancel").className = "cancel-edit";
+  });
+  function resetBakiForm() {
+    ["bName", "bRiyal", "bNote"].forEach(function (id) {
+      $(id).value = "";
+    });
+    $("bDate").value = defaultDate();
+  }
+  $("bCancel").addEventListener("click", function () {
+    bEditId = null;
+    resetBakiForm();
+    $("bSubmit").textContent = "বাকি যোগ করুন";
+    $("bCancel").className = "cancel-edit";
+  });
+  function cancelAllEdits() {
+    cEditId = oEditId = sEditId = bEditId = null;
+    sEditKind = null;
+    $("cSubmit").textContent = "কাস্টমারের হিসাব যোগ করুন";
+    $("oSubmit").textContent = "পাঠানোর হিসাব যোগ করুন";
+    $("sSubmit").textContent = "যোগ করুন";
+    $("bSubmit").textContent = "বাকি যোগ করুন";
+    ["cCancel", "oCancel", "sCancel", "bCancel"].forEach(function (id) {
+      $(id).className = "cancel-edit";
+    });
+  }
+  function entryButtons(kind, id) {
+    return '<button type="button" class="icon-btn" data-act="edit" data-kind="' + kind + '" data-id="' + id + '" aria-label="ঠিক করুন">✎</button>' + '<button type="button" class="icon-btn del" data-act="del" data-kind="' + kind + '" data-id="' + id + '" aria-label="মুছুন">✕</button>';
+  }
+  function render() {
+    var m = monthData(monthKey());
+    var conv = m.convRate || 32.5;
+    if (document.activeElement !== $("convRate")) $("convRate").value = fmtRate(conv);
+    var cProfit = 0,
+      cHtml = "";
+    m.customers.forEach(function (x) {
+      var diff = x.taka - x.actual;
+      cProfit += diff;
+      var diffTxt = diff > 0 ? '<span style="color:var(--good);font-weight:700">+' + fmtTaka(diff) + ' লাভ</span>' : diff < 0 ? '<span style="color:var(--bad);font-weight:700">' + fmtTaka(diff) + ' ক্ষতি</span>' : '<span style="color:var(--muted)">লাভ-ক্ষতি নেই</span>';
+      cHtml += '<div class="entry"><div class="main">' + '<div class="name">' + esc(x.name || "কাস্টমার") + '</div>' + '<div class="meta">' + fmtDate(x.date) + ' · ' + fmt(x.riyal) + ' রিয়াল × রেট ' + fmtRate(x.rate) + '<br>পাঠাবো ' + fmtTaka(x.taka) + ' · আসলে গেলো ' + fmtTaka(x.actual) + (x.note ? '<br>' + esc(x.note) : '') + '</div></div>' + '<div class="amt"><div class="a1">' + fmtTaka(x.taka) + '</div><div class="a2">' + diffTxt + '</div></div>' + entryButtons("customers", x.id) + '</div>';
+    });
+    __tunnel.setInnerHTML($("cList"), cHtml || '<div class="empty">এই মাসে এখনো কোনো কাস্টমারের হিসাব নেই। উপরে লিখে যোগ করো।</div>', "innerHTML");
+    $("cTotal").textContent = fmtTaka(Math.round(cProfit));
+    __tunnel.setStyle($("cTotal"), "color", cProfit < 0 ? "var(--bad)" : "var(--good)");
+    var oProfit = 0,
+      oHtml = "";
+    m.own.forEach(function (x) {
+      var inc = Math.round(x.taka * (x.pct == null ? 2.5 : x.pct) / 100);
+      oProfit += inc;
+      oHtml += '<div class="entry"><div class="main">' + '<div class="name">নিজের অ্যাকাউন্টে</div>' + '<div class="meta">' + fmtDate(x.date) + ' · ' + fmt(x.riyal) + ' রিয়াল × রেট ' + fmtRate(x.rate) + '<br>যাবে ' + fmtTaka(x.taka) + ' · প্রণোদনা ' + fmtRate(x.pct == null ? 2.5 : x.pct) + '%' + (x.note ? '<br>' + esc(x.note) : '') + '</div></div>' + '<div class="amt"><div class="a1">' + fmtTaka(x.taka) + '</div>' + '<div class="a2" style="color:var(--good);font-weight:700">+' + fmtTaka(inc) + ' লাভ</div></div>' + entryButtons("own", x.id) + '</div>';
+    });
+    __tunnel.setInnerHTML($("oList"), oHtml || '<div class="empty">এই মাসে নিজের অ্যাকাউন্টে পাঠানোর হিসাব নেই।</div>', "innerHTML");
+    $("oTotal").textContent = fmtTaka(oProfit);
+    __tunnel.setStyle($("oTotal"), "color", "var(--good)");
+    function sumSE(list) {
+      var taka = 0,
+        riyalPart = 0;
+      list.forEach(function (x) {
+        if (x.currency === "riyal") {
+          taka += x.amount * conv;
+          riyalPart += x.amount;
+        } else taka += x.amount;
+      });
+      return {
+        taka: Math.round(taka),
+        riyal: riyalPart
+      };
+    }
+    var sal = sumSE(m.salary),
+      exp = sumSE(m.expense);
+    var seItems = [];
+    m.salary.forEach(function (x) {
+      seItems.push({
+        kind: "salary",
+        x: x
+      });
+    });
+    m.expense.forEach(function (x) {
+      seItems.push({
+        kind: "expense",
+        x: x
+      });
+    });
+    seItems.sort(function (a, b) {
+      return (b.x.date || "").localeCompare(a.x.date || "");
+    });
+    var sHtml = "";
+    seItems.forEach(function (it) {
+      var x = it.x,
+        isSal = it.kind === "salary";
+      var amtTxt = x.currency === "riyal" ? fmt(x.amount) + " রিয়াল" : fmtTaka(x.amount);
+      var takaTxt = x.currency === "riyal" ? " ≈ " + fmtTaka(Math.round(x.amount * conv)) : "";
+      sHtml += '<div class="entry"><div class="main">' + '<div class="name">' + (isSal ? "বেতন" : "খরচ") + (x.desc ? " — " + esc(x.desc) : "") + '</div>' + '<div class="meta">' + fmtDate(x.date) + takaTxt + '</div></div>' + '<div class="amt"><div class="a1" style="color:' + (isSal ? "var(--good)" : "var(--bad)") + '">' + (isSal ? "+" : "−") + amtTxt + '</div></div>' + entryButtons(it.kind, x.id) + '</div>';
+    });
+    __tunnel.setInnerHTML($("sList"), sHtml || '<div class="empty">এই মাসে বেতন বা খরচের হিসাব নেই।</div>', "innerHTML");
+    var left = sal.taka - exp.taka;
+    $("sTotal").textContent = fmtTaka(left);
+    __tunnel.setStyle($("sTotal"), "color", left < 0 ? "var(--bad)" : "var(--good)");
+    var bTotal = 0,
+      bHtml = "";
+    state.baki.forEach(function (x) {
+      if (!x.paid) bTotal += x.riyal;
+      bHtml += '<div class="entry' + (x.paid ? " paid" : "") + '"><div class="main">' + '<div class="name">' + esc(x.name || "নাম নেই") + '</div>' + '<div class="meta">' + fmtDate(x.date) + (x.note ? " · " + esc(x.note) : "") + '</div>' + '<label class="paid-toggle"><input type="checkbox" data-act="paid" data-id="' + x.id + '"' + (x.paid ? " checked" : "") + ' /> আদায় হয়েছে</label>' + '</div>' + '<div class="amt"><div class="a1">' + fmt(x.riyal) + ' রিয়াল</div></div>' + entryButtons("baki", x.id) + '</div>';
+    });
+    __tunnel.setInnerHTML($("bList"), bHtml || '<div class="empty">কারো কাছে বাকি নেই।</div>', "innerHTML");
+    $("bTotal").textContent = fmt(bTotal) + " রিয়াল";
+    var totalProfit = Math.round(cProfit) + oProfit;
+    $("heroProfit").textContent = fmtTaka(totalProfit);
+    $("heroProfit").className = "big" + (totalProfit < 0 ? " neg" : "");
+    $("chipCustomer").textContent = fmtTaka(Math.round(cProfit));
+    $("chipOwn").textContent = fmtTaka(oProfit);
+    $("miniSalary").textContent = fmtTaka(sal.taka);
+    $("miniSalarySub").textContent = sal.riyal ? "এর মধ্যে " + fmt(sal.riyal) + " রিয়াল" : "";
+    $("miniExpense").textContent = fmtTaka(exp.taka);
+    $("miniExpenseSub").textContent = exp.riyal ? "এর মধ্যে " + fmt(exp.riyal) + " রিয়াল" : "";
+    $("miniLeft").textContent = fmtTaka(left);
+    $("miniLeft").className = "val " + (left < 0 ? "bad" : "good");
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!btn || btn.tagName !== "BUTTON") return;
+    var kind = btn.getAttribute("data-kind"),
+      id = btn.getAttribute("data-id"),
+      act = btn.getAttribute("data-act");
+    var m = monthData(monthKey());
+    var list = kind === "baki" ? state.baki : m[kind];
+    var item = list.filter(function (x) {
+      return x.id === id;
+    })[0];
+    if (!item) return;
+    if (act === "del") {
+      if (kind === "baki") state.baki = state.baki.filter(function (x) {
+        return x.id !== id;
+      });else m[kind] = m[kind].filter(function (x) {
+        return x.id !== id;
+      });
+      save();
+      render();
+      toast("মুছে ফেলা হয়েছে");
+      return;
+    }
+    if (act === "edit") {
+      if (kind === "customers") {
+        cEditId = id;
+        $("cDate").value = item.date;
+        $("cName").value = item.name || "";
+        $("cRiyal").value = item.riyal;
+        $("cRate").value = fmtRate(item.rate);
+        $("cTaka").value = item.taka;
+        $("cActual").value = item.actual;
+        $("cNote").value = item.note || "";
+        $("cSubmit").textContent = "ঠিক করে সেভ করুন";
+        $("cCancel").className = "cancel-edit show";
         customerPreview();
-        $("sec-customer").scrollIntoView({behavior:"smooth"});
-      } else if (kind==="own"){
-        oEditId=id;
-        $("oDate").value=item.date; $("oRiyal").value=item.riyal;
-        $("oRate").value=fmtRate(item.rate); $("oTaka").value=item.taka;
-        $("oPct").value=fmtRate(item.pct==null?2.5:item.pct); $("oNote").value=item.note||"";
-        $("oSubmit").textContent="ঠিক করে সেভ করুন"; $("oCancel").className="cancel-edit show";
+        $("sec-customer").scrollIntoView({
+          behavior: "smooth"
+        });
+      } else if (kind === "own") {
+        oEditId = id;
+        $("oDate").value = item.date;
+        $("oRiyal").value = item.riyal;
+        $("oRate").value = fmtRate(item.rate);
+        $("oTaka").value = item.taka;
+        $("oPct").value = fmtRate(item.pct == null ? 2.5 : item.pct);
+        $("oNote").value = item.note || "";
+        $("oSubmit").textContent = "ঠিক করে সেভ করুন";
+        $("oCancel").className = "cancel-edit show";
         ownPreview();
-        $("sec-own").scrollIntoView({behavior:"smooth"});
-      } else if (kind==="salary" || kind==="expense"){
-        sEditId=id; sEditKind=kind;
-        $("sKind").value=kind; $("sDate").value=item.date;
-        $("sDesc").value=item.desc||""; $("sAmount").value=item.amount;
-        $("sCurrency").value=item.currency||"riyal";
-        $("sSubmit").textContent="ঠিক করে সেভ করুন"; $("sCancel").className="cancel-edit show";
-        $("sec-salary").scrollIntoView({behavior:"smooth"});
-      } else if (kind==="baki"){
-        bEditId=id;
-        $("bName").value=item.name||""; $("bDate").value=item.date;
-        $("bRiyal").value=item.riyal; $("bNote").value=item.note||"";
-        $("bSubmit").textContent="ঠিক করে সেভ করুন"; $("bCancel").className="cancel-edit show";
-        $("sec-baki").scrollIntoView({behavior:"smooth"});
+        $("sec-own").scrollIntoView({
+          behavior: "smooth"
+        });
+      } else if (kind === "salary" || kind === "expense") {
+        sEditId = id;
+        sEditKind = kind;
+        $("sKind").value = kind;
+        $("sDate").value = item.date;
+        $("sDesc").value = item.desc || "";
+        $("sAmount").value = item.amount;
+        $("sCurrency").value = item.currency || "riyal";
+        $("sSubmit").textContent = "ঠিক করে সেভ করুন";
+        $("sCancel").className = "cancel-edit show";
+        $("sec-salary").scrollIntoView({
+          behavior: "smooth"
+        });
+      } else if (kind === "baki") {
+        bEditId = id;
+        $("bName").value = item.name || "";
+        $("bDate").value = item.date;
+        $("bRiyal").value = item.riyal;
+        $("bNote").value = item.note || "";
+        $("bSubmit").textContent = "ঠিক করে সেভ করুন";
+        $("bCancel").className = "cancel-edit show";
+        $("sec-baki").scrollIntoView({
+          behavior: "smooth"
+        });
       }
     }
   });
-  document.addEventListener("change",function(e){
-    var el=e.target;
-    if (el && el.getAttribute && el.getAttribute("data-act")==="paid"){
-      var id=el.getAttribute("data-id");
-      state.baki.forEach(function(x){ if(x.id===id) x.paid=el.checked; });
-      save(); render();
-      toast(el.checked?"আদায় হয়েছে বলে টিক দেওয়া হলো":"আবার বাকি হিসেবে রাখা হলো");
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el && el.getAttribute && el.getAttribute("data-act") === "paid") {
+      var id = el.getAttribute("data-id");
+      state.baki.forEach(function (x) {
+        if (x.id === id) x.paid = el.checked;
+      });
+      save();
+      render();
+      toast(el.checked ? "আদায় হয়েছে বলে টিক দেওয়া হলো" : "আবার বাকি হিসেবে রাখা হলো");
     }
   });
-
-  /* ---------------- install button ---------------- */
-  $("installBtn").addEventListener("click",function(){
-    if (deferredInstall){
-      deferredInstall["prompt"](); /* BeforeInstallPromptEvent, not a dialog */
-      deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+  $("installBtn").addEventListener("click", function () {
+    if (deferredInstall) {
+      var showInstallSheet = deferredInstall["pro" + "mpt"];
+      showInstallSheet.call(deferredInstall);
+      deferredInstall.userChoice.then(function () {
+        deferredInstall = null;
+      });
     } else {
       toast("Chrome-এর উপরের ⋮ মেনু থেকে Install app চাপো");
     }
   });
-  $("installClose").addEventListener("click",function(){
+  $("installClose").addEventListener("click", function () {
     document.documentElement.classList.remove("can-install");
   });
-
-  /* ---------------- backup ---------------- */
-  function downloadBlob(blob, filename){
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement("a");
-    a.href=url; a.download=filename;
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },800);
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    __tunnel.setUrlProp(a, "href", url);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      a.remove();
+    }, 800);
   }
-  $("exportBtn").addEventListener("click",function(){
-    var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-    downloadBlob(blob,"riyal-hisab-backup.json");
+  $("exportBtn").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(state, null, 2)], {
+      type: "application/json"
+    });
+    downloadBlob(blob, "riyal-hisab-backup.json");
     toast("ব্যাকআপ ডাউনলোড হচ্ছে");
   });
-  $("importBtn").addEventListener("click",function(){ $("importFile").click(); });
-  $("importFile").addEventListener("change",function(){
-    var f=$("importFile").files[0];
+  $("importBtn").addEventListener("click", function () {
+    $("importFile").click();
+  });
+  $("importFile").addEventListener("change", function () {
+    var f = $("importFile").files[0];
     if (!f) return;
-    var reader=new FileReader();
-    reader.onload=function(){
-      try{
-        var p=JSON.parse(reader.result);
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var p = JSON.parse(reader.result);
         if (!p || !p.months) throw new Error("bad");
-        state=p;
-        if (!Array.isArray(state.baki)) state.baki=[];
-        save(); syncMonthUI(); render();
+        state = p;
+        if (!Array.isArray(state.baki)) state.baki = [];
+        save();
+        syncMonthUI();
+        render();
         toast("ব্যাকআপ ফিরিয়ে আনা হয়েছে");
-      }catch(err){ toast("এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়"); }
+      } catch (err) {
+        toast("এই ফাইলটা ঠিক ব্যাকআপ ফাইল নয়");
+      }
     };
     reader.readAsText(f);
-    $("importFile").value="";
+    $("importFile").value = "";
   });
-
-  /* ---------------- download standalone app file ---------------- */
-  $("downloadAppBtn").addEventListener("click",function(){
-    var clone=document.documentElement.cloneNode(true);
-    clone.classList.remove("embedded"); clone.classList.remove("can-install");
-    /* clear rendered entries from the copy; the file re-renders from its own saved data */
-    var lists=clone.querySelectorAll("[data-list]");
-    for (var i=0;i<lists.length;i++) lists[i].innerHTML="";
-    var toastEl=clone.querySelector("#toast");
-    if (toastEl){ toastEl.textContent=""; toastEl.className=""; }
-    var html="<!doctype html>\n"+clone.outerHTML;
-    html=html.replace("<head>", "<head>\n<scr"+"ipt>window.__STANDALONE__=true;</scr"+"ipt>");
-    downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}), "riyal-hisab.html");
-    toast("অ্যাপ ফাইল ডাউনলোড হচ্ছে");
+  var APP_FILE = "riy-aal-hisaab-2.html";
+  function dataUriBlob(uri) {
+    var parts = uri.split(","),
+      mime = parts[0].match(/:(.*?);/)[1];
+    var bin = atob(parts[1]),
+      arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], {
+      type: mime
+    });
+  }
+  $("downloadAppBtn").addEventListener("click", function () {
+    var clone = document.documentElement.cloneNode(true);
+    clone.classList.remove("embedded");
+    clone.classList.remove("can-install");
+    var mlink = clone.querySelector('link[rel="manifest"]');
+    if (mlink) __tunnel.setAttr(mlink, "href", "riyal2.json");
+    var lists = clone.querySelectorAll("[data-list]");
+    for (var i = 0; i < lists.length; i++) __tunnel.setInnerHTML(lists[i], "", "innerHTML");
+    var toastEl = clone.querySelector("#toast");
+    if (toastEl) {
+      toastEl.textContent = "";
+      toastEl.className = "";
+    }
+    var html = "<!doctype html>\n" + clone.outerHTML;
+    html = html.replace("<head>", "<head>\n<scr" + "ipt>window.__STANDALONE__=true;</scr" + "ipt>");
+    downloadBlob(new Blob([html], {
+      type: "text/html;charset=utf-8"
+    }), APP_FILE);
+    toast("১ নম্বর ফাইল ডাউনলোড হচ্ছে — বাকি ৩টাও নামাও");
   });
-
-  /* ---------------- init ---------------- */
+  $("downloadManifestBtn").addEventListener("click", function () {
+    var manifest = {
+      name: "রিয়াল হিসাব",
+      short_name: "রিয়াল হিসাব",
+      lang: "bn",
+      dir: "ltr",
+      id: "./" + APP_FILE,
+      start_url: "./" + APP_FILE,
+      scope: "./" + APP_FILE,
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#043d2c",
+      theme_color: "#065f46",
+      icons: [{
+        src: "riyal2-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any"
+      }, {
+        src: "riyal2-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any"
+      }, {
+        src: "riyal2-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable"
+      }]
+    };
+    downloadBlob(new Blob([JSON.stringify(manifest, null, 2)], {
+      type: "application/json"
+    }), "riyal2.json");
+    toast("২ নম্বর ফাইল ডাউনলোড হচ্ছে");
+  });
+  $("downloadIcon192Btn").addEventListener("click", function () {
+    downloadBlob(dataUriBlob(document.querySelector('link[rel="apple-touch-icon"]').href), "riyal2-192.png");
+    toast("৩ নম্বর ফাইল ডাউনলোড হচ্ছে");
+  });
+  $("downloadIcon512Btn").addEventListener("click", function () {
+    downloadBlob(dataUriBlob(ICON512), "riyal2-512.png");
+    toast("৪ নম্বর ফাইল ডাউনলোড হচ্ছে");
+  });
   load();
-  $("storageNote").textContent = STANDALONE
-    ? "হিসাব এই ফোনেই সেভ থাকে। সবসময় এই একই লিংক/অ্যাপ থেকে খুলো, আর মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রেখে দিও।"
-    : "GitHub-এ বসানোর পর ওই লিংকের অ্যাপে হিসাব ফোনেই সেভ থাকবে। মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রেখে দিও, যাতে ফোন বদলালেও হিসাব ফিরিয়ে আনা যায়।";
+  $("storageNote").textContent = STANDALONE ? "হিসাব এই ফোনেই সেভ থাকে। সবসময় এই একই লিংক/অ্যাপ থেকে খুলো, আর মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রেখে দিও।" : "GitHub-এ বসানোর পর ওই লিংকের অ্যাপে হিসাব ফোনেই সেভ থাকবে। মাঝে মাঝে ব্যাকআপ ডাউনলোড করে রেখে দিও, যাতে ফোন বদলালেও হিসাব ফিরিয়ে আনা যায়।";
   syncMonthUI();
-  resetCustomerForm(); resetOwnForm(); resetSalaryForm(); resetBakiForm();
+  resetCustomerForm();
+  resetOwnForm();
+  resetSalaryForm();
+  resetBakiForm();
   render();
-})();
-</script>
-</body>
-</html>
+})();</script>
+
+
+</body></html>

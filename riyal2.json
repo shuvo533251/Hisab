@@ -1,0 +1,33 @@
+{
+  "name": "রিয়াল হিসাব",
+  "short_name": "রিয়াল হিসাব",
+  "lang": "bn",
+  "dir": "ltr",
+  "id": "./riy-aal-hisaab-2.html",
+  "start_url": "./riy-aal-hisaab-2.html",
+  "scope": "./riy-aal-hisaab-2.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#043d2c",
+  "theme_color": "#065f46",
+  "icons": [
+    {
+      "src": "riyal2-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "riyal2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "riyal2-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
