@@ -53,6 +53,12 @@ input:focus{border-color:var(--gold)}
 #undoBar{position:fixed;left:14px;right:14px;bottom:18px;z-index:98;background:#123528;border:1.5px solid var(--gold);border-radius:16px;padding:12px 14px;display:none;align-items:center;gap:10px}
 #undoBar button{margin-left:auto;border:0;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;font:inherit;font-weight:700;padding:8px 18px;cursor:pointer}
 .search{margin-bottom:12px}
+.authrow{display:flex;justify-content:center;margin:4px 0 2px}
+#authBtn{position:relative;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:var(--shadow)}
+#authBtn svg{width:34px;height:34px;display:block}
+#authBtn .dot{position:absolute;right:2px;bottom:2px;width:14px;height:14px;border-radius:50%;background:#9aa79e;border:2px solid #fff;display:none}
+#authBtn.on .dot{display:block;background:#22c55e}
+#authBtn:active{transform:scale(.96)}
 @media(max-width:420px){.cards{gap:7px}.hcard{padding:9px}.hcard .val{font-size:1.05rem}}
 </style>
 </head>
@@ -62,6 +68,7 @@ input:focus{border-color:var(--gold)}
 <div class="moon">🌙</div>
 <h1>WiFi ও গ্যাস বিল</h1>
 <p>Sahadat Hossain Shuvo</p>
+<div class="authrow"><button id="authBtn" title="Gmail লগইন" aria-label="Gmail লগইন"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 6.5v11a2 2 0 0 1-2 2h-2V9l4-2.5z"/><path fill="#34A853" d="M2 6.5 6 9v10.5H4a2 2 0 0 1-2-2z"/><path fill="#FBBC04" d="M6 4.8V9L2 6.5V6a2 2 0 0 1 3.2-1.6z"/><path fill="#EA4335" d="M18 9v10.5h-2.2V11L12 13.8 8.2 11v8.5H6V9l6 4.4z" opacity="0"/><path fill="#EA4335" d="M18 4.8 12 9.2 6 4.8V9l6 4.4L18 9z"/><path fill="#C5221F" d="M22 6a2 2 0 0 0-3.2-1.6L18 4.8V9l4-2.5z"/></svg><span class="dot"></span></button></div>
 </header>
 
 <div class="tabs">
@@ -105,7 +112,9 @@ input:focus{border-color:var(--gold)}
 </section>
 
 <button class="ghost-btn" onclick="downloadBackup()">ব্যাকআপ ডাউনলোড</button>
-<p class="hint" style="text-align:center">হিসাব এই ফোনেই সেভ থাকে।</p>
+<button class="ghost-btn" onclick="document.getElementById('restoreFile').click()">ব্যাকআপ ফিরিয়ে আনুন</button>
+<input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)">
+<p class="hint" style="text-align:center">Gmail আইকনে চাপ দিয়ে লগইন করলে হিসাব Gmail-এ সেভ থাকবে।</p>
 </div>
 
 <div id="undoBar"><span>মুছে ফেলা হয়েছে</span><button onclick="undoDelete()">ফিরিয়ে আনুন</button></div>
@@ -128,7 +137,42 @@ function load(){
   try{var raw=localStorage.getItem(LS_KEY);if(raw){var o=JSON.parse(raw);if(o&&o.data)state.data=o.data;if(o&&o.type)state.type=o.type;}}catch(e){}
   ensureMonth();
 }
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({type:state.type,data:state.data}));}catch(e){}}
+var applyingCloud=false;
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({type:state.type,data:state.data}));}catch(e){}
+  if(!applyingCloud&&window.__billsSyncSave)window.__billsSyncSave(JSON.stringify({type:state.type,data:state.data}));}
+function billsGetJSON(){return JSON.stringify({type:state.type,data:state.data});}
+function billsHasData(){return Object.keys(state.data).some(function(k){var b=state.data[k];return b&&b.people&&b.people.length;});}
+function billsApplyJSON(json){
+  try{var o=typeof json==="string"?JSON.parse(json):json;if(!o||!o.data)return false;
+    applyingCloud=true;state.data=o.data;if(o.type)state.type=o.type;ensureMonth();
+    try{localStorage.setItem(LS_KEY,JSON.stringify({type:state.type,data:state.data}));}catch(e){}
+    applyingCloud=false;render();return true;
+  }catch(e){applyingCloud=false;return false;}
+}
+function billsMergeJSON(json){
+  // first login: keep local names + cloud names, cloud wins same name
+  try{var o=typeof json==="string"?JSON.parse(json):json;if(!o||!o.data)return billsGetJSON();
+    var merged=JSON.parse(JSON.stringify(o.data));
+    Object.keys(state.data).forEach(function(k){
+      var lb=state.data[k];if(!lb||!lb.people)return;
+      if(!merged[k]){merged[k]=JSON.parse(JSON.stringify(lb));return;}
+      var names={};merged[k].people.forEach(function(p){names[String(p.name).trim().toLowerCase()]=1;});
+      lb.people.forEach(function(p){if(!names[String(p.name).trim().toLowerCase()])merged[k].people.push(JSON.parse(JSON.stringify(p)));});
+      if((merged[k].common===""||merged[k].common==null)&&lb.common!=null)merged[k].common=lb.common;
+    });
+    return JSON.stringify({type:state.type,data:merged});
+  }catch(e){return billsGetJSON();}
+}
+function restoreBackup(input){
+  var f=input.files&&input.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(String(r.result));
+      var json=o&&o.data?JSON.stringify(o):JSON.stringify({type:state.type,data:o});
+      if(billsApplyJSON(billsMergeJSON(json))){save();toast("ব্যাকআপ ফিরিয়ে আনা হয়েছে ✅");}
+      else toast("ব্যাকআপ ফাইল ঠিক নাই");
+    }catch(e){toast("ব্যাকআপ ফাইল ঠিক নাই");} input.value="";};
+  r.readAsText(f);
+}
 function bucket(){return state.data[key()];}
 function ensureMonth(){
   if(state.data[key()])return;
@@ -174,14 +218,31 @@ function statusOf(p){
 function toggleEdit(id){var el=document.getElementById("edit-"+id);if(el)el.style.display=el.style.display==="none"?"block":"none";}
 function deletePerson(id){
   var b=bucket();var i=b.people.findIndex(function(p){return p.id===id;});if(i<0)return;
-  lastDeleted={index:i,person:b.people[i],key:key()};
-  b.people.splice(i,1);save();render();
+  var person=b.people[i];
+  lastDeleted={index:i,person:person,key:key(),future:[]};
+  b.people.splice(i,1);
+  // চলে গেলে পরের মাসগুলোতেও নামটা যেন ফিরে না আসে
+  Object.keys(state.data).forEach(function(k){
+    var parts=k.split("|");
+    if(parts[1]!==state.type||parts[0]<=state.month)return;
+    var fb=state.data[k];if(!fb||!fb.people)return;
+    for(var j=fb.people.length-1;j>=0;j--){
+      if(fb.people[j].name===person.name){
+        lastDeleted.future.push({key:k,index:j,person:fb.people[j]});
+        fb.people.splice(j,1);
+      }
+    }
+  });
+  save();render();
   var bar=document.getElementById("undoBar");bar.style.display="flex";
   clearTimeout(undoTimer);undoTimer=setTimeout(function(){bar.style.display="none";lastDeleted=null;},6000);
 }
 function undoDelete(){
   if(!lastDeleted)return;
   var b=state.data[lastDeleted.key];if(b)b.people.splice(Math.min(lastDeleted.index,b.people.length),0,lastDeleted.person);
+  (lastDeleted.future||[]).forEach(function(f){
+    var fb=state.data[f.key];if(fb)fb.people.splice(Math.min(f.index,fb.people.length),0,f.person);
+  });
   lastDeleted=null;document.getElementById("undoBar").style.display="none";save();render();
 }
 function waNumber(raw){
@@ -205,6 +266,7 @@ function shareText(p){
   var n=waNumber(p.wa||p.imo);
   if(n){window.open("https://wa.me/"+n+"?text="+encodeURIComponent(billText(p)),"_blank");return;}
   if(navigator.share){navigator.share({text:billText(p)}).catch(function(){});return;}
+  if(window.BillApp&&BillApp.shareText){BillApp.shareText(billText(p));return;}
   toast("নম্বর সেভ নাই");
 }
 function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
@@ -253,6 +315,11 @@ function sendCard(id){
   var text="🛍️ SM Choice Store\n🌐 https://smchoicestore.netlify.app\n📘 https://facebook.com/61578386005035";
   var cv=makeCard(p);
   function done(blob){
+    if(window.BillApp&&BillApp.shareCard){
+      var r=new FileReader();
+      r.onload=function(){BillApp.shareCard(String(r.result).split(",")[1]||"",text);};
+      r.readAsDataURL(blob);return;
+    }
     var file=null;
     try{file=new File([blob],"bill-card.png",{type:"image/png"});}catch(e){}
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
@@ -266,6 +333,7 @@ function sendCard(id){
   if(cv.toBlob)cv.toBlob(done,"image/png");else shareText(p);
 }
 function downloadBackup(){
+  if(window.BillApp&&BillApp.shareBackup){BillApp.shareBackup(JSON.stringify(state.data,null,2));return;}
   var blob=new Blob([JSON.stringify(state.data,null,2)],{type:"application/json"});
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="bills-backup.json";a.click();
 }
@@ -315,6 +383,80 @@ function render(){
   }).join("");
 }
 load();render();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  var cfg={apiKey:"AIzaSyAPQotaVT-3YKZJ_VUDKg193CySlQhe-0I",authDomain:"riyal-hisab-f8b8f.firebaseapp.com",projectId:"riyal-hisab-f8b8f",storageBucket:"riyal-hisab-f8b8f.firebasestorage.app",messagingSenderId:"912693512332",appId:"1:912693512332:web:e130ab14bf09ed3022d3a9"};
+  var btn=document.getElementById("authBtn");
+  if(!window.firebase){btn.title="ইন্টারনেট ছাড়া লগইন হবে না";return;}
+  firebase.initializeApp(cfg);
+  var auth=firebase.auth(),db=firebase.firestore(),user=null,busy=false,timer=null;
+  var EMPTY=JSON.stringify({type:"wifi",data:{}});
+  function setUI(){btn.className=user?"on":"";btn.title=user?("লগইন: "+(user.email||"")+" — লগআউট করতে চাপ দিন"):"Gmail লগইন";}
+  function upload(json){
+    if(!user)return Promise.resolve();
+    // merge:true + only billsData field: data/takaData untouched
+    return db.collection("users").doc(user.uid).set({billsData:json,billsUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  }
+  window.__billsSyncSave=function(json){
+    if(!user)return;
+    clearTimeout(timer);timer=setTimeout(function(){upload(json).catch(function(){});},800);
+  };
+  btn.addEventListener("click",function(){
+    if(user){
+      if(confirm("লগআউট করবেন? হিসাব Gmail-এ সেভ থাকবে।")){
+        auth.signOut().then(function(){
+          try{localStorage.removeItem("bills-owner");}catch(e){}
+          if(window.billsApplyJSON)billsApplyJSON(EMPTY);
+        });
+      }
+      return;
+    }
+    var provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    auth.signInWithPopup(provider).catch(function(e){
+      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"||e.code==="auth/cancelled-popup-request")){
+        auth.signInWithRedirect(provider);
+      }else if(e&&e.code!=="auth/popup-closed-by-user"){
+        toast("লগইন হয়নি, আবার চেষ্টা করুন");
+      }
+    });
+  });
+  auth.getRedirectResult().catch(function(){});
+  auth.onAuthStateChanged(function(u){
+    user=u;setUI();
+    if(!u||busy)return;
+    busy=true;
+    var owner=null;try{owner=localStorage.getItem("bills-owner");}catch(e){}
+    db.collection("users").doc(u.uid).get().then(function(doc){
+      var d=(doc.exists&&doc.data())?doc.data():{};
+      if(d.billsData){
+        if(owner===u.uid){
+          billsApplyJSON(d.billsData); // cloud is source of truth after first sync
+        }else{
+          // first login on this device: preserve local data by merging, then upload
+          var merged=billsMergeJSON(d.billsData);
+          billsApplyJSON(merged);
+          return upload(merged);
+        }
+      }else if(!owner||owner===u.uid){
+        // no cloud data yet: migrate local data up (even if empty, creates field)
+        return upload(billsGetJSON());
+      }else{
+        billsApplyJSON(EMPTY);
+      }
+    }).then(function(){
+      try{localStorage.setItem("bills-owner",u.uid);}catch(e){}
+      busy=false;toast("Gmail লগইন হয়েছে ✅ হিসাব সেভ থাকবে");
+    }).catch(function(){
+      busy=false;toast("হিসাব আনতে সমস্যা হয়েছে, আবার খুলুন");
+    });
+  });
+})();
 </script>
 </body>
 </html>
